@@ -1,0 +1,33 @@
+# lowp/mlx_cpu_q4.py SHAPE 0.1875,0.25,0.3125: one 4-bit Linear call (groups of 64), the GPU unpacks W to BF16, the
+# CPU multiplies its rows by it, the GPU runs mx.quantized_matmul on the others; "eval": the unpacked W evaluated
+# first; "async": mx.async_eval instead; err = over MLX's 4-bit product, against the FP32 product with the
+# unpacked weights; M4 Pro, mlx 0.32.5, 2026-12-05 (median of 9).  First run's "lazy" (neither) was 0.67-0.78x
+# at 2048 rows, 0.75-1.30x at 8192.
+2048x4096x4096 gpu 4-bit alone 10.52 ms peak 17 MB err 1.662e-03
+2048x4096x4096 cpu_rows 384 eval  9.23 ms speedup 1.139 peak 67 MB (+50) err 1.05x
+2048x4096x4096 cpu_rows 384 async 9.05 ms speedup 1.163 peak 67 MB (+50) err 1.05x
+2048x4096x4096 cpu_rows 512 eval  8.37 ms speedup 1.257 peak 67 MB (+50) err 1.06x
+2048x4096x4096 cpu_rows 512 async 14.76 ms speedup 0.713 peak 67 MB (+50) err 1.06x
+2048x4096x4096 cpu_rows 640 eval  7.75 ms speedup 1.358 peak 67 MB (+50) err 1.07x
+2048x4096x4096 cpu_rows 640 async 14.62 ms speedup 0.720 peak 67 MB (+50) err 1.07x
+2048x4096x12288 gpu 4-bit alone 30.47 ms peak 50 MB err 1.662e-03
+2048x4096x12288 cpu_rows 384 eval  26.19 ms speedup 1.163 peak 201 MB (+151) err 1.05x
+2048x4096x12288 cpu_rows 384 async 37.81 ms speedup 0.806 peak 201 MB (+151) err 1.05x
+2048x4096x12288 cpu_rows 512 eval  24.34 ms speedup 1.252 peak 201 MB (+151) err 1.06x
+2048x4096x12288 cpu_rows 512 async 42.08 ms speedup 0.724 peak 201 MB (+151) err 1.06x
+2048x4096x12288 cpu_rows 640 eval  22.41 ms speedup 1.360 peak 201 MB (+151) err 1.07x
+2048x4096x12288 cpu_rows 640 async 43.89 ms speedup 0.694 peak 201 MB (+151) err 1.07x
+8192x4096x12288 gpu 4-bit alone 121.10 ms peak 201 MB err 1.662e-03
+8192x4096x12288 cpu_rows 1536 eval  101.33 ms speedup 1.195 peak 503 MB (+302) err 1.05x
+8192x4096x12288 cpu_rows 1536 async 100.73 ms speedup 1.202 peak 503 MB (+302) err 1.05x
+8192x4096x12288 cpu_rows 2048 eval  93.62 ms speedup 1.294 peak 503 MB (+302) err 1.06x
+8192x4096x12288 cpu_rows 2048 async 93.21 ms speedup 1.299 peak 503 MB (+302) err 1.06x
+8192x4096x12288 cpu_rows 2560 eval  86.22 ms speedup 1.404 peak 503 MB (+302) err 1.07x
+8192x4096x12288 cpu_rows 2560 async 102.88 ms speedup 1.177 peak 503 MB (+302) err 1.07x
+8192x12288x4096 gpu 4-bit alone 122.49 ms peak 67 MB err 1.662e-03
+8192x12288x4096 cpu_rows 1536 eval  101.51 ms speedup 1.207 peak 235 MB (+168) err 1.09x
+8192x12288x4096 cpu_rows 1536 async 100.68 ms speedup 1.217 peak 235 MB (+168) err 1.09x
+8192x12288x4096 cpu_rows 2048 eval  130.53 ms speedup 0.938 peak 235 MB (+168) err 1.12x
+8192x12288x4096 cpu_rows 2048 async 160.87 ms speedup 0.761 peak 235 MB (+168) err 1.12x
+8192x12288x4096 cpu_rows 2560 eval  85.96 ms speedup 1.425 peak 235 MB (+168) err 1.15x
+8192x12288x4096 cpu_rows 2560 async 118.90 ms speedup 1.030 peak 235 MB (+168) err 1.15x

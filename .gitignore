@@ -1,0 +1,18 @@
+# macOS Finder metadata
+.DS_Store
+.idea/
+.claude/
+
+# builds
+fastmm/build/
+target/
+__pycache__/
+*.pyc
+.venv/
+
+# external clones and downloads (see README: requirements)
+perminov_cache/
+models/
+
+# drafts of letters, replies and issue or PR texts: kept on the author's machine, never committed
+doc/letters/

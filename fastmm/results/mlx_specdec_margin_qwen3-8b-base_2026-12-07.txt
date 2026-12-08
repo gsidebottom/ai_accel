@@ -1,0 +1,60 @@
+# specdec margin Qwen3-8B-Base 9c0f4af6+specdec (uncommitted) Mon Dec  7 07:51:59 EST 2026
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_specdec margin ~/models/Qwen3-8B-Base draft ~/models/Qwen3-0.6B-Base mlx 0.32.5 Mon Dec  7 07:52:03 2026 context 2048 prompts 8 gen 200 ks [4, 8]
+# marginstep prompt k step margin_nats top2_gap_nats   (only steps whose token is not the one-row best)
+# margin prompt k differing_steps exact_ties max_margin_nats median_top2_gap_at_differing
+marginstep 0 4 101 0.0000 0.0000
+margin 0 4 1 1 0.0000 0.0000
+marginstep 0 8 31 0.0000 0.0000
+marginstep 0 8 110 0.1250 0.1250
+marginstep 0 8 113 0.0000 0.0000
+marginstep 0 8 145 0.0000 0.0000
+margin 0 8 4 3 0.1250 0.0000
+marginstep 1 4 198 0.1250 0.1250
+margin 1 4 1 0 0.1250 0.1250
+marginstep 1 8 50 0.0000 0.0000
+margin 1 8 1 1 0.0000 0.0000
+marginstep 2 4 24 0.2500 0.2500
+marginstep 2 4 38 0.2500 0.2500
+marginstep 2 4 45 0.0000 0.0000
+margin 2 4 3 1 0.2500 0.2500
+marginstep 2 8 73 0.2500 0.2500
+marginstep 2 8 79 0.2500 0.2500
+marginstep 2 8 93 0.2500 0.2500
+margin 2 8 3 0 0.2500 0.2500
+marginstep 3 4 47 0.2500 0.2500
+marginstep 3 4 94 0.0000 0.0000
+marginstep 3 4 121 0.2500 0.2500
+marginstep 3 4 130 0.0000 0.0000
+margin 3 4 4 2 0.2500 0.1250
+marginstep 3 8 84 0.0000 0.0000
+marginstep 3 8 122 0.0000 0.0000
+marginstep 3 8 143 0.2500 0.2500
+margin 3 8 3 2 0.2500 0.0000
+marginstep 4 4 18 0.0000 0.0000
+marginstep 4 4 58 0.2500 0.2500
+margin 4 4 2 1 0.2500 0.1250
+marginstep 4 8 24 0.0000 0.0000
+margin 4 8 1 1 0.0000 0.0000
+marginstep 5 4 37 0.2500 0.2500
+marginstep 5 4 56 0.0000 0.0000
+marginstep 5 4 59 0.0000 0.0000
+margin 5 4 3 2 0.2500 0.0000
+marginstep 5 8 37 0.2500 0.2500
+marginstep 5 8 56 0.0000 0.0000
+marginstep 5 8 59 0.2500 0.0000
+margin 5 8 3 1 0.2500 0.0000
+marginstep 6 4 34 0.2500 0.0000
+marginstep 6 4 161 0.0000 0.0000
+margin 6 4 2 1 0.2500 0.0000
+marginstep 6 8 34 0.0000 0.0000
+marginstep 6 8 83 0.2500 0.2500
+margin 6 8 2 1 0.2500 0.1250
+marginstep 7 4 15 0.1250 0.1250
+marginstep 7 4 109 0.1250 0.1250
+margin 7 4 2 0 0.1250 0.1250
+marginstep 7 8 15 0.1250 0.1250
+marginstep 7 8 109 0.1250 0.1250
+marginstep 7 8 111 0.0000 0.0000
+margin 7 8 3 1 0.1250 0.1250
+# SPECDEC_DONE

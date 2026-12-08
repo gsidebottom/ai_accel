@@ -1,0 +1,5 @@
+# Strassen's original <2x2x2:7>, products M1..M7 = i0..i6 -> C11, C12, C21, C22
+o0:=i0+i3-i4+i6;
+o1:=i2+i4;
+o2:=i1+i3;
+o3:=i0-i1+i2+i5;

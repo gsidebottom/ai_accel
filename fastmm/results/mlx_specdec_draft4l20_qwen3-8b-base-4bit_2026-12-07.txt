@@ -1,0 +1,21 @@
+# specdec gen target Qwen3-8B-Base-4bit draft Qwen3-0.6B-Base-4bit args --ks 1,2 --taus 0.7 --draft-layers 20 --prompts 4 9c0f4af6+specdec (uncommitted) Mon Dec  7 09:02:31 EST 2026
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_specdec gen ~/models/Qwen3-8B-Base-4bit draft ~/models/Qwen3-0.6B-Base-4bit mlx 0.32.5 Mon Dec  7 09:02:33 2026 context 2048 prompts 4 gen 200 ks [1, 2] draft on ['gpu'] taus [0.7] kmax 14 draft context 2047 draft blocks 20
+# gen prompt arm k seconds ms_per_token speedup from_draft target_passes first_mismatch(0=none)
+gen 0 base 0 4.054 20.27 1.000 0 200 0
+gen 0 gpu 1 4.702 23.51 0.862 14 186 37
+gen 0 gpu 2 5.756 28.78 0.704 20 180 37
+gen 0 tau0.7 14 5.432 27.16 0.746 18 182 0
+gen 1 base 0 4.014 20.07 1.000 0 200 0
+gen 1 gpu 1 4.710 23.55 0.852 18 182 39
+gen 1 gpu 2 5.698 28.49 0.704 22 178 39
+gen 1 tau0.7 14 6.464 32.32 0.621 12 188 0
+gen 2 base 0 4.008 20.04 1.000 0 200 0
+gen 2 gpu 1 4.222 21.11 0.949 38 162 82
+gen 2 gpu 2 4.952 24.76 0.809 45 155 82
+gen 2 tau0.7 14 4.550 22.75 0.881 53 147 90
+gen 3 base 0 4.005 20.02 1.000 0 200 0
+gen 3 gpu 1 4.187 20.93 0.957 40 160 34
+gen 3 gpu 2 5.009 25.04 0.800 43 157 34
+gen 3 tau0.7 14 5.573 27.87 0.719 27 173 94
+# SPECDEC_DONE

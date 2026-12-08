@@ -1,0 +1,8 @@
+# Strassen's original <2x2x2:7>, right factors; blocks row-major, i0 = B11, i1 = B12, i2 = B21, i3 = B22
+o0:=i0+i3;
+o1:=i0;
+o2:=i1-i3;
+o3:=i2-i0;
+o4:=i3;
+o5:=i0+i1;
+o6:=i2+i3;

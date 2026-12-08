@@ -1,0 +1,25 @@
+# specdec rows Qwen3-8B-Base 9c0f4af6+specdec (uncommitted) Mon Dec  7 07:39:30 EST 2026
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_specdec rows ~/models/Qwen3-8B-Base (16.38 GB) draft ~/models/Qwen3-0.6B-Base (1.19 GB) mlx 0.32.5 Mon Dec  7 07:39:37 2026 context 2048
+# pass model rows ms ms_per_row weights_GB_per_s over_one_row
+pass target 1 65.58 65.58 250 1.00
+pass target 2 64.86 32.43 253 0.99
+pass target 3 65.87 21.96 249 1.00
+pass target 4 67.75 16.94 242 1.03
+pass target 6 70.85 11.81 231 1.08
+pass target 8 74.53 9.32 220 1.14
+pass target 12 83.40 6.95 196 1.27
+pass target 16 135.29 8.46 121 2.06
+pass target 24 145.74 6.07 112 2.22
+pass target 32 144.56 4.52 113 2.20
+pass target 48 175.46 3.66 93 2.68
+pass target 64 172.70 2.70 95 2.63
+pass draft_gpu 1 7.85 7.85 152 -
+pass draft_gpu 2 8.15 4.08 146 -
+pass draft_gpu 4 9.24 2.31 129 -
+pass draft_gpu 8 10.99 1.37 109 -
+pass draft_cpu 1 72.20 72.20 17 -
+pass draft_cpu 2 94.61 47.30 13 -
+pass draft_cpu 4 105.12 26.28 11 -
+pass draft_cpu 8 123.84 15.48 10 -
+# SPECDEC_DONE

@@ -1,0 +1,117 @@
+# mlx_bitnet_prefill unpack per call, and the hybrid with mlx-lm's kernel below 12 rows f03ba627 (uncommitted) Tue Dec  8 08:07:29 EST 2026
+# mlx_bitnet_prefill check --tokens 512 --arms mlx-lm,dense,unpack,hybrid12 --model ~/models/bitnet-b1.58-2B-4T mlx 0.32.5 Tue Dec  8 08:07:29 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30 ternary matrices 210 weights 2.084e9 load+unpack 0.2 s
+# arm mlx-lm: ternary weights stored in 0.49 GB
+# arm dense: ternary weights stored in 3.88 GB
+# arm unpack: ternary weights stored in 0.49 GB
+# arm hybrid12: ternary weights stored in 0.49 GB
+# check tokens arm max|dlogit| mean|dlogit| top1_agreement mean_KL_nats(first||arm) note
+check 512 mlx-lm 0.0000 0.00000 1.0000 0.000e+00 
+check 512 dense 0.4219 0.03486 0.9746 3.375e-04 
+check 512 unpack 0.4219 0.03486 0.9746 3.375e-04 bits_of_dense:equal
+check 512 hybrid12 0.4219 0.03486 0.9746 3.375e-04 bits_of_dense:equal
+# mlx_bitnet_prefill bench --tokens 1,2,4,8,10,12,14,16,32,64,128,256 --arms mlx-lm,dense,dense-i8,unpack,hybrid12 --rounds 5 --model ~/models/bitnet-b1.58-2B-4T mlx 0.32.5 Tue Dec  8 08:07:33 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30 ternary matrices 210 weights 2.084e9 load+unpack 0.2 s
+# arm mlx-lm: ternary weights stored in 0.49 GB
+# arm dense: ternary weights stored in 3.88 GB
+# arm dense-i8: ternary weights stored in 1.94 GB
+# arm unpack: ternary weights stored in 0.49 GB
+# arm hybrid12: ternary weights stored in 0.49 GB
+# bench tokens arm ms_least ms_largest tokens_per_s over_first_arm over_second_arm working_GB
+bench 1 mlx-lm 9.4 9.7 107 1.000 2.289 0.00
+bench 1 dense 21.5 21.8 47 0.437 1.000 0.00
+bench 1 dense-i8 45.9 46.8 22 0.204 0.467 0.75
+bench 1 unpack 42.6 43.0 23 0.220 0.504 0.75
+bench 1 hybrid12 9.4 9.6 106 0.995 2.279 0.00
+bench 2 mlx-lm 13.2 14.0 151 1.000 1.622 0.00
+bench 2 dense 21.4 23.0 93 0.616 1.000 0.00
+bench 2 dense-i8 46.5 48.0 43 0.284 0.461 0.75
+bench 2 unpack 42.6 49.6 47 0.310 0.503 0.75
+bench 2 hybrid12 13.3 13.5 151 0.996 1.616 0.00
+bench 4 mlx-lm 21.4 21.5 187 1.000 1.011 0.01
+bench 4 dense 21.6 21.8 185 0.989 1.000 0.00
+bench 4 dense-i8 47.5 47.9 84 0.450 0.455 0.75
+bench 4 unpack 43.8 44.1 91 0.489 0.494 0.75
+bench 4 hybrid12 21.3 21.4 187 1.001 1.012 0.01
+bench 8 mlx-lm 37.3 37.6 215 1.000 0.601 0.02
+bench 8 dense 22.4 22.7 357 1.663 1.000 0.01
+bench 8 dense-i8 48.7 49.2 164 0.766 0.461 0.75
+bench 8 unpack 45.0 45.6 178 0.828 0.498 0.75
+bench 8 hybrid12 37.3 37.4 214 0.999 0.601 0.02
+bench 10 mlx-lm 45.0 45.1 222 1.000 0.514 0.02
+bench 10 dense 23.1 23.3 432 1.946 1.000 0.01
+bench 10 dense-i8 49.8 50.3 201 0.904 0.464 0.75
+bench 10 unpack 46.0 46.5 217 0.977 0.502 0.75
+bench 10 hybrid12 44.9 45.0 223 1.002 0.515 0.02
+bench 12 mlx-lm 52.8 53.1 227 1.000 0.448 0.02
+bench 12 dense 23.6 23.8 508 2.233 1.000 0.01
+bench 12 dense-i8 50.4 50.7 238 1.046 0.468 0.75
+bench 12 unpack 46.4 46.7 259 1.138 0.510 0.75
+bench 12 hybrid12 46.3 46.7 259 1.140 0.511 0.75
+bench 14 mlx-lm 60.6 60.8 231 1.000 0.438 0.03
+bench 14 dense 26.5 26.8 528 2.285 1.000 0.01
+bench 14 dense-i8 54.0 54.5 259 1.122 0.491 0.75
+bench 14 unpack 49.9 50.1 281 1.215 0.532 0.75
+bench 14 hybrid12 49.9 51.0 280 1.214 0.531 0.75
+bench 16 mlx-lm 68.5 68.7 234 1.000 0.547 0.03
+bench 16 dense 37.5 37.6 427 1.829 1.000 0.04
+bench 16 dense-i8 62.7 63.0 255 1.093 0.598 0.76
+bench 16 unpack 57.9 58.6 276 1.183 0.647 0.76
+bench 16 hybrid12 58.0 58.3 276 1.182 0.646 0.76
+bench 32 mlx-lm 130.9 131.2 244 1.000 0.329 0.06
+bench 32 dense 43.1 43.4 743 3.038 1.000 0.06
+bench 32 dense-i8 68.0 68.4 471 1.925 0.634 0.53
+bench 32 unpack 63.2 63.7 506 2.070 0.681 0.78
+bench 32 hybrid12 63.1 63.6 507 2.074 0.683 0.78
+bench 64 mlx-lm 255.9 256.2 250 1.000 0.198 0.12
+bench 64 dense 50.6 50.7 1266 5.061 1.000 0.08
+bench 64 dense-i8 75.4 75.6 849 3.394 0.671 0.55
+bench 64 unpack 71.0 71.3 901 3.602 0.712 0.80
+bench 64 hybrid12 71.0 71.2 902 3.605 0.712 0.80
+bench 128 mlx-lm 506.3 506.8 253 1.000 0.178 0.22
+bench 128 dense 90.0 90.5 1423 5.628 1.000 0.14
+bench 128 dense-i8 115.3 115.6 1111 4.393 0.781 0.58
+bench 128 unpack 110.1 110.5 1162 4.597 0.817 0.84
+bench 128 hybrid12 110.0 110.6 1164 4.605 0.818 0.84
+bench 256 mlx-lm 1007.1 1007.8 254 1.000 0.166 0.36
+bench 256 dense 167.4 169.1 1530 6.018 1.000 0.16
+bench 256 dense-i8 192.7 195.6 1328 5.226 0.868 0.59
+bench 256 unpack 187.8 190.1 1363 5.362 0.891 0.85
+bench 256 hybrid12 188.0 189.7 1362 5.358 0.890 0.85
+# mlx_bitnet_prefill bench --tokens 512,1024,2048,4096 --arms mlx-lm,dense,unpack,hybrid12 --rounds 5 --model ~/models/bitnet-b1.58-2B-4T mlx 0.32.5 Tue Dec  8 08:08:05 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30 ternary matrices 210 weights 2.084e9 load+unpack 0.2 s
+# arm mlx-lm: ternary weights stored in 0.49 GB
+# arm dense: ternary weights stored in 3.88 GB
+# arm unpack: ternary weights stored in 0.49 GB
+# arm hybrid12: ternary weights stored in 0.49 GB
+# bench tokens arm ms_least ms_largest tokens_per_s over_first_arm over_second_arm working_GB
+bench 512 mlx-lm 2011.5 2012.1 255 1.000 0.156 0.54
+bench 512 dense 314.6 315.6 1627 6.394 1.000 0.29
+bench 512 unpack 336.3 337.3 1523 5.982 0.936 0.96
+bench 512 hybrid12 335.8 336.5 1525 5.990 0.937 0.96
+bench 1024 mlx-lm 4030.7 4035.5 254 1.000 0.155 0.72
+bench 1024 dense 625.4 626.8 1637 6.445 1.000 0.38
+bench 1024 unpack 646.2 648.7 1585 6.238 0.968 0.74
+bench 1024 hybrid12 645.8 647.0 1586 6.241 0.968 0.74
+bench 2048 mlx-lm 8109.0 8110.6 253 1.000 0.159 0.74
+bench 2048 dense 1289.4 1293.1 1588 6.289 1.000 0.52
+bench 2048 unpack 1312.0 1315.5 1561 6.181 0.983 0.78
+bench 2048 hybrid12 1312.2 1314.4 1561 6.180 0.983 0.78
+bench 4096 mlx-lm 16409.8 16411.1 250 1.000 0.169 0.66
+bench 4096 dense 2769.5 2772.6 1479 5.925 1.000 0.59
+bench 4096 unpack 2790.3 2813.9 1468 5.881 0.993 0.72
+bench 4096 hybrid12 2789.5 2828.7 1468 5.883 0.993 0.72
+# mlx_bitnet_prefill decode --context 512 --arms mlx-lm,dense,dense-i8,unpack,hybrid12 --rounds 5 --model ~/models/bitnet-b1.58-2B-4T mlx 0.32.5 Tue Dec  8 08:12:40 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30 ternary matrices 210 weights 2.084e9 load+unpack 0.2 s
+# arm mlx-lm: ternary weights stored in 0.49 GB
+# arm dense: ternary weights stored in 3.88 GB
+# arm dense-i8: ternary weights stored in 1.94 GB
+# arm unpack: ternary weights stored in 0.49 GB
+# arm hybrid12: ternary weights stored in 0.49 GB
+# decode context arm ms_per_token_least ms_per_token_largest tokens_per_s over_first_arm
+decode 512 mlx-lm 9.98 10.08 100.2 1.000
+decode 512 dense 22.00 22.20 45.5 0.454
+decode 512 dense-i8 47.07 47.77 21.2 0.212
+decode 512 unpack 43.65 44.01 22.9 0.229
+decode 512 hybrid12 10.00 10.09 100.0 0.998
+# RUN_MLX_BITNET_PREFILL_UNPACK_DONE

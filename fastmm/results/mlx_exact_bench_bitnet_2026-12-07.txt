@@ -1,0 +1,83 @@
+# mlx_exact bench, BitNet b1.58 2B shapes (layer 14) f03ba627 (uncommitted) Mon Dec  7 22:51:25 EST 2026
+# mlx_exact bench --rows 2048 --plans C:bf16,U:bf16,C:fp16,C:f32,C:h,S:h,S/S:h,S/S/S:h,D48:h,D48:f32,S/S:h>bf16,D48:h>bf16,bitlinear:f32 --files ~/models/bitnet-i8/L14_gate_proj_6912x2560.i8,~/models/bitnet-i8/L14_down_proj_2560x6912.i8,~/models/bitnet-i8/L14_q_proj_2560x2560.i8 mlx 0.32.5 Mon Dec  7 22:51:25 2026
+# bench file MxKxN arm ms TFLOP/s_of_the_classical_count over_first_arm verdict [L R GEMM P ms]
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 C:bf16 9.95 7.29 1.000 rounded
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 U:bf16 10.14 7.15 0.981 rounded
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 C:fp16 9.93 7.30 1.001 rounded
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 C:f32 11.05 6.56 0.900 exact
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 C:h 10.45 6.93 0.951 exact
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 S:h 10.05 7.21 0.989 exact 0.27 0.57 8.82 0.89
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 S/S:h 9.74 7.44 1.022 exact 0.35 0.90 7.86 1.22
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 S/S/S:h 11.36 6.38 0.876 exact 0.53 1.49 7.28 2.73
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 D48:h 9.52 7.61 1.044 exact 0.35 0.96 7.68 1.25
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 D48:f32 11.32 6.40 0.879 exact 0.59 1.55 8.56 1.19
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 S/S:h>bf16 9.61 7.54 1.035 rounded 0.34 0.88 7.84 1.04
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 D48:h>bf16 9.41 7.70 1.057 rounded 0.36 0.95 7.68 1.03
+bench L14_gate_proj_6912x2560.i8 2048x2560x6912 bitlinear:f32 67.91 1.07 0.146 exact
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 C:bf16 9.97 7.27 1.000 rounded
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 U:bf16 10.19 7.11 0.979 rounded
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 C:fp16 9.98 7.26 0.999 rounded
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 C:f32 11.21 6.47 0.890 exact
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 C:h 10.21 7.10 0.977 exact
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 S:h 9.76 7.43 1.022 exact 0.52 0.58 8.79 0.43
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 S/S:h 9.35 7.75 1.067 exact 0.88 0.99 7.72 0.52
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 S/S/S:h 10.45 6.93 0.954 exact 1.28 1.46 7.15 1.20
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 D48:h 9.17 7.91 1.088 exact 0.78 0.90 7.56 0.53
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 D48:f32 11.29 6.42 0.884 exact 1.46 1.54 8.44 0.53
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 S/S:h>bf16 9.29 7.80 1.074 rounded 0.88 0.97 7.72 0.49
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 D48:h>bf16 9.10 7.96 1.095 rounded 0.87 0.90 7.55 0.47
+bench L14_down_proj_2560x6912.i8 2048x6912x2560 bitlinear:f32 67.83 1.07 0.147 exact
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 C:bf16 3.84 7.00 1.000 rounded
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 U:bf16 3.90 6.88 0.984 rounded
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 C:fp16 3.84 7.00 1.000 rounded
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 C:f32 4.24 6.32 0.904 exact
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 C:h 4.00 6.71 0.959 exact
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 S:h 3.92 6.85 0.979 exact 0.26 0.26 3.42 0.41
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 S/S:h 3.83 7.01 1.001 exact 0.34 0.36 3.06 0.52
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 S/S/S:h 4.55 5.90 0.843 exact 0.52 0.58 2.80 1.18
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 D48:h 3.75 7.15 1.022 exact 0.34 0.36 2.99 0.51
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 D48:f32 4.56 5.88 0.841 exact 0.58 0.70 3.34 0.52
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 S/S:h>bf16 3.78 7.11 1.016 rounded 0.34 0.37 3.03 0.46
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 D48:h>bf16 3.70 7.26 1.038 rounded 0.33 0.36 2.98 0.45
+bench L14_q_proj_2560x2560.i8 2048x2560x2560 bitlinear:f32 25.29 1.06 0.152 exact
+# mlx_exact bench --rows 4096 --plans C:bf16,U:bf16,C:fp16,C:f32,C:h,S:h,S/S:h,S/S/S:h,D48:h,D48:f32,S/S:h>bf16,D48:h>bf16,bitlinear:f32 --files ~/models/bitnet-i8/L14_gate_proj_6912x2560.i8,~/models/bitnet-i8/L14_down_proj_2560x6912.i8,~/models/bitnet-i8/L14_q_proj_2560x2560.i8 mlx 0.32.5 Mon Dec  7 22:51:50 2026
+# bench file MxKxN arm ms TFLOP/s_of_the_classical_count over_first_arm verdict [L R GEMM P ms]
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 C:bf16 19.66 7.37 1.000 rounded
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 U:bf16 19.85 7.30 0.990 rounded
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 C:fp16 19.62 7.39 1.002 rounded
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 C:f32 21.83 6.64 0.901 exact
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 C:h 20.73 6.99 0.948 exact
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 S:h 19.39 7.47 1.014 exact 0.43 0.57 17.42 1.62
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 S/S:h 18.57 7.81 1.059 exact 0.70 0.89 15.42 2.28
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 S/S/S:h 20.94 6.92 0.939 exact 1.02 1.45 14.23 5.00
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 D48:h 18.17 7.98 1.082 exact 0.65 0.89 15.07 2.24
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 D48:f32 21.01 6.90 0.936 exact 1.07 1.55 16.80 2.23
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 S/S:h>bf16 18.25 7.94 1.077 rounded 0.65 0.90 15.38 1.95
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 D48:h>bf16 17.85 8.12 1.101 rounded 0.61 0.88 15.05 1.92
+bench L14_gate_proj_6912x2560.i8 4096x2560x6912 bitlinear:f32 135.71 1.07 0.145 exact
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 C:bf16 19.63 7.38 1.000 rounded
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 U:bf16 19.94 7.27 0.985 rounded
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 C:fp16 19.62 7.39 1.000 rounded
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 C:f32 22.20 6.53 0.884 exact
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 C:h 20.05 7.23 0.979 exact
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 S:h 18.87 7.68 1.040 exact 1.00 0.58 17.25 0.74
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 S/S:h 17.86 8.11 1.099 exact 1.51 0.90 15.15 0.93
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 S/S/S:h 19.27 7.52 1.019 exact 2.39 1.46 13.93 2.09
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 D48:h 17.53 8.27 1.120 exact 1.44 0.95 14.85 0.94
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 D48:f32 21.11 6.87 0.930 exact 2.65 1.55 16.54 0.93
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 S/S:h>bf16 17.76 8.16 1.105 rounded 1.48 0.97 15.15 1.03
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 D48:h>bf16 17.42 8.32 1.127 rounded 1.45 0.90 14.83 1.00
+bench L14_down_proj_2560x6912.i8 4096x6912x2560 bitlinear:f32 135.41 1.07 0.145 exact
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 C:bf16 7.42 7.23 1.000 rounded
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 U:bf16 7.48 7.18 0.993 rounded
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 C:fp16 7.41 7.24 1.001 rounded
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 C:f32 8.24 6.52 0.901 exact
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 C:h 7.83 6.86 0.948 exact
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 S:h 7.44 7.22 0.998 exact 0.44 0.26 6.60 0.75
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 S/S:h 7.30 7.35 1.017 exact 0.69 0.39 5.85 0.94
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 S/S/S:h 8.33 6.44 0.891 exact 1.00 0.59 5.26 2.09
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 D48:h 7.16 7.50 1.036 exact 0.61 0.36 5.71 0.90
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 D48:f32 8.55 6.28 0.869 exact 1.07 0.68 6.39 0.92
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 S/S:h>bf16 7.19 7.47 1.032 rounded 0.61 0.38 5.84 0.88
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 D48:h>bf16 7.07 7.60 1.050 rounded 0.61 0.37 5.73 0.85
+bench L14_q_proj_2560x2560.i8 4096x2560x2560 bitlinear:f32 50.36 1.07 0.147 exact

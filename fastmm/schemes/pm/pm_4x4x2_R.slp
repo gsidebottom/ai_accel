@@ -1,0 +1,27 @@
+# R: blocks of B -> right factors: Perminov's catalog 2x4x4_m26_ZT.json, orientation <4x4x2:26>, blocks row-major; pm_levels.py
+o0:=i5+i7;
+o1:=-i0-i1-i2-i3-i6-i7;
+o2:=-i3;
+o3:=i0;
+o4:=i0+i5;
+o5:=-i0+i3;
+o6:=i2+i3;
+o7:=-i3;
+o8:=-i0-i2;
+o9:=-i5+i6;
+o10:=i1-i5;
+o11:=-i0-i1;
+o12:=i2+i4+i6;
+o13:=i2+i3+i4+i5+i6+i7;
+o14:=-i5;
+o15:=i0-i4;
+o16:=-i1-i3-i7;
+o17:=-i4-i6;
+o18:=i1+i3;
+o19:=-i4-i5;
+o20:=i1+i2+i3+i4+i6+i7;
+o21:=-i6-i7;
+o22:=i2+i3;
+o23:=-i2-i3-i4-i6;
+o24:=i1+i3+i6+i7;
+o25:=i6;

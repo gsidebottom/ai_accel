@@ -1,0 +1,8 @@
+# Strassen's original <2x2x2:7> (1969), left factors; blocks row-major, i0 = A11, i1 = A12, i2 = A21, i3 = A22
+o0:=i0+i3;
+o1:=i2+i3;
+o2:=i0;
+o3:=i3;
+o4:=i0+i1;
+o5:=i2-i0;
+o6:=i1-i3;

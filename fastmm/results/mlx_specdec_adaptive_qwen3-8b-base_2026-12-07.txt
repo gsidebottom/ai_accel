@@ -1,0 +1,61 @@
+# specdec gen (adaptive draft length) Qwen3-8B-Base 9c0f4af6+specdec (uncommitted) Mon Dec  7 08:03:48 EST 2026
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_specdec gen ~/models/Qwen3-8B-Base draft ~/models/Qwen3-0.6B-Base mlx 0.32.5 Mon Dec  7 08:03:51 2026 context 2048 prompts 8 gen 200 ks [4] draft on ['gpu']
+# gen prompt arm k seconds ms_per_token speedup from_draft target_passes first_mismatch(0=none)
+gen 0 base 0 12.846 64.23 1.000 0 200 0
+gen 0 gpu 4 5.300 26.50 2.424 147 53 101
+gen 0 tau0 14 9.756 48.78 1.317 154 46 31
+gen 0 tau0.3 14 6.736 33.68 1.907 127 73 52
+gen 0 tau0.5 14 5.466 27.33 2.350 141 59 0
+gen 0 tau0.7 14 5.688 28.44 2.259 135 65 101
+gen 0 tau0.9 14 5.988 29.94 2.145 129 71 101
+gen 1 base 0 12.886 64.43 1.000 0 200 0
+gen 1 gpu 4 4.882 24.41 2.640 151 49 198
+gen 1 tau0 14 5.435 27.18 2.371 174 26 50
+gen 1 tau0.3 14 4.368 21.84 2.950 173 27 24
+gen 1 tau0.5 14 3.836 19.18 3.359 171 29 13
+gen 1 tau0.7 14 4.190 20.95 3.075 164 36 24
+gen 1 tau0.9 14 4.661 23.31 2.765 152 48 50
+gen 2 base 0 12.960 64.80 1.000 0 200 0
+gen 2 gpu 4 5.691 28.46 2.277 142 58 24
+gen 2 tau0 14 6.583 32.91 1.969 169 31 73
+gen 2 tau0.3 14 7.100 35.50 1.825 135 65 1
+gen 2 tau0.5 14 5.214 26.07 2.486 149 51 0
+gen 2 tau0.7 14 5.608 28.04 2.311 141 59 24
+gen 2 tau0.9 14 6.567 32.83 1.974 121 79 24
+gen 3 base 0 12.932 64.66 1.000 0 200 0
+gen 3 gpu 4 6.374 31.87 2.029 135 65 47
+gen 3 tau0 14 9.396 46.98 1.376 155 45 84
+gen 3 tau0.3 14 5.779 28.90 2.238 145 55 106
+gen 3 tau0.5 14 6.662 33.31 1.941 121 79 84
+gen 3 tau0.7 14 6.921 34.60 1.869 114 86 47
+gen 3 tau0.9 14 7.453 37.27 1.735 105 95 47
+gen 4 base 0 12.851 64.25 1.000 0 200 0
+gen 4 gpu 4 5.088 25.44 2.526 149 51 18
+gen 4 tau0 14 5.276 26.38 2.436 175 25 24
+gen 4 tau0.3 14 3.727 18.64 3.448 172 28 18
+gen 4 tau0.5 14 4.438 22.19 2.896 158 42 18
+gen 4 tau0.7 14 4.859 24.29 2.645 149 51 18
+gen 4 tau0.9 14 5.261 26.30 2.443 141 59 18
+gen 5 base 0 12.836 64.18 1.000 0 200 0
+gen 5 gpu 4 5.570 27.85 2.305 144 56 37
+gen 5 tau0 14 6.952 34.76 1.846 167 33 37
+gen 5 tau0.3 14 5.153 25.77 2.491 149 51 2
+gen 5 tau0.5 14 4.713 23.56 2.724 154 46 2
+gen 5 tau0.7 14 5.350 26.75 2.399 141 59 37
+gen 5 tau0.9 14 5.655 28.27 2.270 135 65 37
+gen 6 base 0 12.898 64.49 1.000 0 200 0
+gen 6 gpu 4 5.271 26.35 2.447 147 53 34
+gen 6 tau0 14 8.127 40.63 1.587 161 39 34
+gen 6 tau0.3 14 4.650 23.25 2.774 161 39 50
+gen 6 tau0.5 14 4.646 23.23 2.776 155 45 34
+gen 6 tau0.7 14 4.943 24.71 2.610 149 51 34
+gen 6 tau0.9 14 5.723 28.62 2.254 133 67 34
+gen 7 base 0 12.942 64.71 1.000 0 200 0
+gen 7 gpu 4 6.947 34.74 1.863 130 70 15
+gen 7 tau0 14 11.086 55.43 1.167 147 53 15
+gen 7 tau0.3 14 7.823 39.11 1.654 121 79 15
+gen 7 tau0.5 14 6.474 32.37 1.999 129 71 15
+gen 7 tau0.7 14 6.586 32.93 1.965 122 78 15
+gen 7 tau0.9 14 6.994 34.97 1.850 113 87 15
+# SPECDEC_DONE

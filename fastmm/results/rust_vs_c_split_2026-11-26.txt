@@ -1,0 +1,74 @@
+# Rust vs C library, the classical split; 2026-11-26 19:56; Apple M4 Pro; logic bd927dd + working tree
+## C round 1  19:56
+f32 n=16000 ld=16000 budget 0    plan C2/D48+4/D48/G6                fmm   1.8113 s  Accelerate   2.3976 s  speedup  1.32  rel. difference 6.94e-06  ok
+f32 n=20000 ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm   3.3631 s  Accelerate   4.7518 s  speedup  1.41  rel. difference 7.38e-06  ok
+f32 n=4096  ld=4160  budget 0    plan D48/G6                         fmm   0.0354 s  Accelerate   0.0401 s  speedup  1.13  rel. difference 3.52e-06  ok
+f32 n=8192  ld=8192  budget 4    plan D48+4/D48/G6                   fmm   0.2295 s  Accelerate   0.3273 s  speedup  1.43  rel. difference 5.94e-06  ok
+f32 3456x3456x1728       budget 0    plan R363/G6                        fmm   0.0112 s  Accelerate   0.0122 s  speedup  1.09  rel. difference 2.73e-06  ok  (predicted 0.0112 s, calibrated for this shape; planning 0.009 s)
+f32 1000x3000x2000       budget 0    plan G                              fmm   0.0036 s  Accelerate   0.0035 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0034 s, estimated; planning 0.009 s)
+f32 2048x4096x1024       budget 0    plan G                              fmm   0.0050 s  Accelerate   0.0050 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0052 s, estimated; planning 0.009 s)
+f32 6912x6912x3456       budget 0    plan SW+4/D48/G6                    fmm   0.0788 s  Accelerate   0.0999 s  speedup  1.27  rel. difference 4.67e-06  ok  (predicted 0.0778 s, estimated; planning 0.010 s)
+f64 n=16000 ld=16000 budget 0    plan C2/D48+3/D48/G6                fmm   5.7791 s  Accelerate  10.4105 s  speedup  1.80  rel. difference 1.33e-14  ok
+f64 n=20000 ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm  11.0262 s  Accelerate  20.4927 s  speedup  1.86  rel. difference 1.43e-14  ok
+f64 n=4096  ld=4160  budget 0    plan D48+4/D48/G6                   fmm   0.1172 s  Accelerate   0.1583 s  speedup  1.35  rel. difference 5.61e-15  ok
+f64 n=8192  ld=8192  budget 4    plan D48+3/D48/G6                   fmm   0.8081 s  Accelerate   1.2961 s  speedup  1.60  rel. difference 9.39e-15  ok
+f64 3456x3456x1728       budget 0    plan R363/G6                        fmm   0.0358 s  Accelerate   0.0476 s  speedup  1.33  rel. difference 5.23e-15  ok  (predicted 0.0359 s, calibrated for this shape; planning 0.009 s)
+f64 1000x3000x2000       budget 0    plan G                              fmm   0.0144 s  Accelerate   0.0144 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0142 s, estimated; planning 0.009 s)
+f64 2048x4096x1024       budget 0    plan D48/G6                         fmm   0.0172 s  Accelerate   0.0193 s  speedup  1.12  rel. difference 5.53e-15  ok  (predicted 0.0177 s, estimated; planning 0.010 s)
+f64 6912x6912x3456       budget 0    plan D48+3/R363/G6                  fmm   0.2589 s  Accelerate   0.3841 s  speedup  1.48  rel. difference 7.82e-15  ok  (predicted 0.2578 s, estimated; planning 0.011 s)
+all ok
+## Rust round 1  20:00
+f32 16000          ld=16000 budget 0    plan C2/D48+4/D48/G6                fmm   1.8389 s  Accelerate   2.7900 s  speedup  1.52  rel. difference 6.94e-06  ok  (predicted 1.7122 s; planning 0.007 s)
+f32 20000          ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm   3.2961 s  Accelerate   5.4539 s  speedup  1.65  rel. difference 7.38e-06  ok  (predicted 3.1279 s; planning 0.006 s)
+f32 4096           ld=4160  budget 0    plan D48/G6                         fmm   0.0353 s  Accelerate   0.0448 s  speedup  1.27  rel. difference 3.52e-06  ok  (predicted 0.0345 s; planning 0.002 s)
+f32 8192           ld=8192  budget 4    plan D48+4/D48/G6                   fmm   0.2319 s  Accelerate   0.3270 s  speedup  1.41  rel. difference 5.94e-06  ok  (predicted 0.2279 s; planning 0.002 s)
+f32 3456x3456x1728 ld=3464  budget 0    plan R363/G6                        fmm   0.0120 s  Accelerate   0.0121 s  speedup  1.01  rel. difference 2.73e-06  ok  (predicted 0.0112 s, calibrated for this shape; planning 0.001 s)
+f32 1000x3000x2000 ld=3008  budget 0    plan G                              fmm   0.0036 s  Accelerate   0.0036 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0034 s, estimated; planning 0.001 s)
+f32 2048x4096x1024 ld=4104  budget 0    plan G                              fmm   0.0050 s  Accelerate   0.0050 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0052 s, estimated; planning 0.001 s)
+f32 6912x6912x3456 ld=6920  budget 0    plan SW+4/D48/G6                    fmm   0.0775 s  Accelerate   0.0999 s  speedup  1.29  rel. difference 4.67e-06  ok  (predicted 0.0778 s, estimated; planning 0.002 s)
+f64 16000          ld=16000 budget 0    plan C2/D48+3/D48/G6                fmm   5.6082 s  Accelerate  10.4108 s  speedup  1.86  rel. difference 1.33e-14  ok  (predicted 5.8878 s; planning 0.005 s)
+f64 20000          ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm  10.6723 s  Accelerate  21.0820 s  speedup  1.98  rel. difference 1.43e-14  ok  (predicted 11.4874 s; planning 0.006 s)
+f64 4096           ld=4160  budget 0    plan D48+4/D48/G6                   fmm   0.1174 s  Accelerate   0.1584 s  speedup  1.35  rel. difference 5.61e-15  ok  (predicted 0.1152 s; planning 0.002 s)
+f64 8192           ld=8192  budget 4    plan D48+3/D48/G6                   fmm   0.7968 s  Accelerate   1.4690 s  speedup  1.84  rel. difference 9.39e-15  ok  (predicted 0.7898 s; planning 0.002 s)
+f64 3456x3456x1728 ld=3464  budget 0    plan R363/G6                        fmm   0.0363 s  Accelerate   0.0529 s  speedup  1.46  rel. difference 5.23e-15  ok  (predicted 0.0359 s, calibrated for this shape; planning 0.002 s)
+f64 1000x3000x2000 ld=3008  budget 0    plan G                              fmm   0.0144 s  Accelerate   0.0144 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0142 s, estimated; planning 0.001 s)
+f64 2048x4096x1024 ld=4104  budget 0    plan D48/G6                         fmm   0.0175 s  Accelerate   0.0221 s  speedup  1.27  rel. difference 5.53e-15  ok  (predicted 0.0177 s, estimated; planning 0.002 s)
+f64 6912x6912x3456 ld=6920  budget 0    plan D48+3/R363/G6                  fmm   0.2445 s  Accelerate   0.3886 s  speedup  1.59  rel. difference 7.82e-15  ok  (predicted 0.2578 s, estimated; planning 0.002 s)
+all ok
+## C round 2  20:05
+f32 n=16000 ld=16000 budget 0    plan C2/D48+4/D48/G6                fmm   1.7919 s  Accelerate   2.3948 s  speedup  1.34  rel. difference 6.94e-06  ok
+f32 n=20000 ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm   3.2820 s  Accelerate   5.2462 s  speedup  1.60  rel. difference 7.38e-06  ok
+f32 n=4096  ld=4160  budget 0    plan D48/G6                         fmm   0.0350 s  Accelerate   0.0459 s  speedup  1.31  rel. difference 3.52e-06  ok
+f32 n=8192  ld=8192  budget 4    plan D48+4/D48/G6                   fmm   0.2289 s  Accelerate   0.3299 s  speedup  1.44  rel. difference 5.94e-06  ok
+f32 3456x3456x1728       budget 0    plan R363/G6                        fmm   0.0111 s  Accelerate   0.0121 s  speedup  1.09  rel. difference 2.73e-06  ok  (predicted 0.0112 s, calibrated for this shape; planning 0.009 s)
+f32 1000x3000x2000       budget 0    plan G                              fmm   0.0036 s  Accelerate   0.0036 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0034 s, estimated; planning 0.009 s)
+f32 2048x4096x1024       budget 0    plan G                              fmm   0.0050 s  Accelerate   0.0050 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0052 s, estimated; planning 0.009 s)
+f32 6912x6912x3456       budget 0    plan SW+4/D48/G6                    fmm   0.0794 s  Accelerate   0.0997 s  speedup  1.25  rel. difference 4.67e-06  ok  (predicted 0.0778 s, estimated; planning 0.010 s)
+f64 n=16000 ld=16000 budget 0    plan C2/D48+3/D48/G6                fmm   5.7622 s  Accelerate  10.2592 s  speedup  1.78  rel. difference 1.33e-14  ok
+f64 n=20000 ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm  10.9888 s  Accelerate  21.2550 s  speedup  1.93  rel. difference 1.43e-14  ok
+f64 n=4096  ld=4160  budget 0    plan D48+4/D48/G6                   fmm   0.1166 s  Accelerate   0.1588 s  speedup  1.36  rel. difference 5.61e-15  ok
+f64 n=8192  ld=8192  budget 4    plan D48+3/D48/G6                   fmm   0.8072 s  Accelerate   1.2839 s  speedup  1.59  rel. difference 9.39e-15  ok
+f64 3456x3456x1728       budget 0    plan R363/G6                        fmm   0.0360 s  Accelerate   0.0478 s  speedup  1.33  rel. difference 5.23e-15  ok  (predicted 0.0359 s, calibrated for this shape; planning 0.009 s)
+f64 1000x3000x2000       budget 0    plan G                              fmm   0.0144 s  Accelerate   0.0144 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0142 s, estimated; planning 0.009 s)
+f64 2048x4096x1024       budget 0    plan D48/G6                         fmm   0.0172 s  Accelerate   0.0194 s  speedup  1.13  rel. difference 5.53e-15  ok  (predicted 0.0177 s, estimated; planning 0.010 s)
+f64 6912x6912x3456       budget 0    plan D48+3/R363/G6                  fmm   0.2553 s  Accelerate   0.3847 s  speedup  1.51  rel. difference 7.82e-15  ok  (predicted 0.2578 s, estimated; planning 0.011 s)
+all ok
+## Rust round 2  20:09
+f32 16000          ld=16000 budget 0    plan C2/D48+4/D48/G6                fmm   1.8199 s  Accelerate   2.7712 s  speedup  1.52  rel. difference 6.94e-06  ok  (predicted 1.7122 s; planning 0.007 s)
+f32 20000          ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm   3.2736 s  Accelerate   5.2628 s  speedup  1.61  rel. difference 7.38e-06  ok  (predicted 3.1279 s; planning 0.006 s)
+f32 4096           ld=4160  budget 0    plan D48/G6                         fmm   0.0352 s  Accelerate   0.0498 s  speedup  1.41  rel. difference 3.52e-06  ok  (predicted 0.0345 s; planning 0.002 s)
+f32 8192           ld=8192  budget 4    plan D48+4/D48/G6                   fmm   0.2309 s  Accelerate   0.3291 s  speedup  1.43  rel. difference 5.94e-06  ok  (predicted 0.2279 s; planning 0.002 s)
+f32 3456x3456x1728 ld=3464  budget 0    plan R363/G6                        fmm   0.0122 s  Accelerate   0.0121 s  speedup  1.00  rel. difference 2.73e-06  ok  (predicted 0.0112 s, calibrated for this shape; planning 0.001 s)
+f32 1000x3000x2000 ld=3008  budget 0    plan G                              fmm   0.0036 s  Accelerate   0.0036 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0034 s, estimated; planning 0.001 s)
+f32 2048x4096x1024 ld=4104  budget 0    plan G                              fmm   0.0050 s  Accelerate   0.0051 s  speedup  1.01  rel. difference 0.00e+00  ok  (predicted 0.0052 s, estimated; planning 0.001 s)
+f32 6912x6912x3456 ld=6920  budget 0    plan SW+4/D48/G6                    fmm   0.0766 s  Accelerate   0.1129 s  speedup  1.47  rel. difference 4.67e-06  ok  (predicted 0.0778 s, estimated; planning 0.002 s)
+f64 16000          ld=16000 budget 0    plan C2/D48+3/D48/G6                fmm   5.6215 s  Accelerate   9.9746 s  speedup  1.77  rel. difference 1.33e-14  ok  (predicted 5.8878 s; planning 0.005 s)
+f64 20000          ld=20000 budget 0    plan C2/D48+4/D48/G6                fmm  10.6409 s  Accelerate  20.2730 s  speedup  1.91  rel. difference 1.43e-14  ok  (predicted 11.4874 s; planning 0.006 s)
+f64 4096           ld=4160  budget 0    plan D48+4/D48/G6                   fmm   0.1175 s  Accelerate   0.1588 s  speedup  1.35  rel. difference 5.61e-15  ok  (predicted 0.1152 s; planning 0.002 s)
+f64 8192           ld=8192  budget 4    plan D48+3/D48/G6                   fmm   0.7920 s  Accelerate   1.2900 s  speedup  1.63  rel. difference 9.39e-15  ok  (predicted 0.7898 s; planning 0.002 s)
+f64 3456x3456x1728 ld=3464  budget 0    plan R363/G6                        fmm   0.0372 s  Accelerate   0.0479 s  speedup  1.29  rel. difference 5.23e-15  ok  (predicted 0.0359 s, calibrated for this shape; planning 0.002 s)
+f64 1000x3000x2000 ld=3008  budget 0    plan G                              fmm   0.0144 s  Accelerate   0.0144 s  speedup  1.00  rel. difference 0.00e+00  ok  (predicted 0.0142 s, estimated; planning 0.002 s)
+f64 2048x4096x1024 ld=4104  budget 0    plan D48/G6                         fmm   0.0176 s  Accelerate   0.0228 s  speedup  1.30  rel. difference 5.53e-15  ok  (predicted 0.0177 s, estimated; planning 0.002 s)
+f64 6912x6912x3456 ld=6920  budget 0    plan D48+3/R363/G6                  fmm   0.2439 s  Accelerate   0.3870 s  speedup  1.59  rel. difference 7.82e-15  ok  (predicted 0.2578 s, estimated; planning 0.002 s)
+all ok
+# done 20:13

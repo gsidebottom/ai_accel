@@ -1,0 +1,71 @@
+# bench_fmm auto with pipelines 2026-10-24 23:00; Apple M4 Pro
+n=16384  f32  best D48+3/D48/G6       1.6847 s  classical 3.5504 blk2 2.9455 sw1 2.8048 sw2rec 2.2170 sw3rec 2.1197 sw4rec 2.5758 dps48 2.1722 dps48sw 2.0164 dps48x2 2.2169
+         top: D48+3/D48/G6 1.6847, D48+4/D48/G6 1.6902, D48+2/D48/G6 1.6928, SW/D48+4/D48/G6 1.6942, D48+3/D48/G3 1.7333, D48+2/D48/G3 1.7337  (217 plans)
+n=8192   f32  best D48+4/D48/G6       0.2327 s  classical 0.3281 blk2 0.3400 sw1 0.3074 sw2rec 0.2935 sw3rec 0.3586 sw4rec 0.5122 dps48 0.2707 dps48sw 0.3353 dps48x2 0.3716
+         top: D48+4/D48/G6 0.2327, SW+3/D48/G6 0.2519, SW+4/D48/G6 0.2520, D48/G3 0.2521, D48+3/D48/G3 0.2543, D48+4/D48/G3 0.2557  (123 plans)
+n=4096   f32  best D48/G6             0.0358 s  classical 0.0417 blk2 0.0435 sw1 0.0398 sw2rec 0.0491 sw3rec 0.0710 sw4rec 0.1219 dps48 0.0440 dps48sw 0.0654 dps48x2 0.0838
+         top: D48/G6 0.0358, SW+4/D48/G6 0.0361, D48/G4 0.0369, D48/G3 0.0374, SW/G3 0.0386, SW/G4 0.0388  (64 plans)
+n=2048   f32  best G                  0.0052 s  classical 0.0052 blk2 0.0067 sw1 0.0065 sw2rec 0.0096 sw3rec 0.0169 dps48 0.0072 dps48sw 0.0152
+         top: G 0.0052, D48/G6 0.0057, SW/G6 0.0058, SW/G3 0.0059, D48/G4 0.0059, D48/G3 0.0059  (29 plans)
+n=1024   f32  best G                  0.0007 s  classical 0.0007 blk2 0.0009 sw1 0.0012 sw2rec 0.0023 dps48 0.0016
+         top: G 0.0007, SW/G6 0.0009, B2 0.0009, SW/G3 0.0010, D48/G6 0.0010, D48/G3 0.0010  (14 plans)
+n=16384  f64  best SW/D48+3/D48/G6    5.7208 s  classical 11.9324 blk2 11.8497 sw1 9.6475 sw2rec 8.4437 sw3rec 7.8407 sw4rec 7.6443 dps48 8.5559 dps48sw 7.5688 dps48x2 6.8956
+         top: SW/D48+3/D48/G6 5.7208, SW/D48+4/D48/G6 5.7546, SW/D48+2/D48/G6 5.7682, D48/D48+4/D48/G6 5.9668, D48/SW+4/D48/G6 6.0002, D48/SW+3/D48/G6 6.0412  (262 plans)
+n=8192   f64  best D48+3/D48/G6       0.7986 s  classical 1.2811 blk2 1.3176 sw1 1.1876 sw2rec 1.1014 sw3rec 1.0734 sw4rec 1.2519 dps48 1.0534 dps48sw 1.0229 dps48x2 1.1241
+         top: D48+3/D48/G6 0.7986, D48+4/D48/G6 0.8034, D48+2/D48/G6 0.8054, D48+3/D48/G3 0.8604, SW/D48+4/D48/G6 0.8678, D48+4/D48/G3 0.8680  (150 plans)
+n=4096   f64  best D48+4/D48/G6       0.1198 s  classical 0.1635 blk2 0.1694 sw1 0.1531 sw2rec 0.1491 sw3rec 0.1746 sw4rec 0.2966 dps48 0.1391 dps48sw 0.1631 dps48x2 0.2702
+         top: D48+4/D48/G6 0.1198, SW+4/D48/G6 0.1205, SW+3/D48/G6 0.1213, SW+2/D48/G6 0.1233, D48+3/D48/G6 0.1276, D48+3/D48/G3 0.1289  (82 plans)
+n=2048   f64  best D48/G6             0.0177 s  classical 0.0209 blk2 0.0221 sw1 0.0202 sw2rec 0.0239 sw3rec 0.0413 dps48 0.0223 dps48sw 0.0383
+         top: D48/G6 0.0177, D48/G4 0.0184, SW+4/D48/G6 0.0184, D48/G3 0.0189, SW+3/D48/G6 0.0195, SW+4/D48/G3 0.0197  (38 plans)
+n=1024   f64  best G                  0.0026 s  classical 0.0026 blk2 0.0029 sw1 0.0031 sw2rec 0.0056 dps48 0.0054
+         top: G 0.0026, D48/G6 0.0028, SW/G6 0.0028, D48/G3 0.0029, D48/G4 0.0029, SW/G3 0.0029  (14 plans)
+# auto n=2048 f32: plan G, predicted 0.005 s
+classical  n=2048   f32  min    0.005 s  med    0.005 s   3281.6 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.005 P 0.000  plan G  pred 0.005 s (-1.3%)
+dps48@6    n=2048   f32  min    0.006 s  med    0.006 s   2980.9 GFLOP/s(2n^3)  speedup 0.908  relerr 5.40e-06  split L 0.001 R 0.001 gemm 0.004 P 0.001  plan D48/G6  pred 0.006 s (-1.8%)
+auto       n=2048   f32  min    0.005 s  med    0.005 s   3247.6 GFLOP/s(2n^3)  speedup 0.990  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.005 P 0.000  plan G  pred 0.005 s (-2.3%)
+# auto n=4096 f32: plan D48/G6, predicted 0.036 s
+classical  n=4096   f32  min    0.046 s  med    0.049 s   2798.5 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.049 P 0.000  plan G  pred 0.042 s (-15.1%)
+dps48@6    n=4096   f32  min    0.038 s  med    0.039 s   3520.7 GFLOP/s(2n^3)  speedup 1.258  relerr 8.32e-06  split L 0.002 R 0.002 gemm 0.032 P 0.002  plan D48/G6  pred 0.036 s (-8.3%)
+plan=SW+4/D48/G6 n=4096   f32  min    0.037 s  med    0.037 s   3722.7 GFLOP/s(2n^3)  speedup 1.330  relerr 1.73e-05  split L 0.001 R 0.001 gemm 0.033 P 0.001  plan SW+4/D48/G6  pred 0.036 s (-2.3%)
+auto       n=4096   f32  min    0.038 s  med    0.039 s   3513.1 GFLOP/s(2n^3)  speedup 1.255  relerr 8.32e-06  split L 0.002 R 0.002 gemm 0.032 P 0.002  plan D48/G6  pred 0.036 s (-8.5%)
+# auto n=8192 f32: plan D48+4/D48/G6, predicted 0.233 s
+classical  n=8192   f32  min    0.327 s  med    0.336 s   3270.8 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.354 P 0.000  plan G  pred 0.328 s (-2.4%)
+dps48@3    n=8192   f32  min    0.248 s  med    0.255 s   4307.1 GFLOP/s(2n^3)  speedup 1.317  relerr 1.14e-05  split L 0.009 R 0.009 gemm 0.229 P 0.008  plan D48/G3  pred 0.252 s (-1.2%)
+plan=D48+4/D48/G6 n=8192   f32  min    0.236 s  med    0.237 s   4634.4 GFLOP/s(2n^3)  speedup 1.417  relerr 4.19e-05  split L 0.009 R 0.009 gemm 0.212 P 0.007  plan D48+4/D48/G6  pred 0.233 s (-1.9%)
+plan=SW+4/D48/G6 n=8192   f32  min    0.252 s  med    0.255 s   4307.2 GFLOP/s(2n^3)  speedup 1.317  relerr 2.32e-05  split L 0.005 R 0.005 gemm 0.241 P 0.004  plan SW+4/D48/G6  pred 0.252 s (-1.3%)
+plan=SW+2/D48/G3 n=8192   f32  min    0.262 s  med    0.267 s   4125.4 GFLOP/s(2n^3)  speedup 1.261  relerr 2.32e-05  split L 0.005 R 0.005 gemm 0.252 P 0.004  plan SW+2/D48/G3  pred 0.260 s (-2.4%)
+auto       n=8192   f32  min    0.234 s  med    0.237 s   4641.9 GFLOP/s(2n^3)  speedup 1.419  relerr 4.19e-05  split L 0.009 R 0.009 gemm 0.212 P 0.007  plan D48+4/D48/G6  pred 0.233 s (-1.8%)
+# auto n=16384 f32: plan D48+3/D48/G6, predicted 1.685 s
+blk2       n=16384  f32  min    2.675 s  med    2.685 s   3276.6 GFLOP/s(2n^3)  speedup 0.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 2.724 P 0.000  plan B2  pred 2.946 s (+9.7%)
+plan=D48/D48/G6 n=16384  f32  min    1.822 s  med    1.827 s   4815.5 GFLOP/s(2n^3)  speedup 0.000  relerr 5.86e-05  split L 0.141 R 0.144 gemm 1.421 P 0.120  plan D48/D48/G6  pred 1.825 s (-0.1%)
+plan=D48+4/D48/G6 n=16384  f32  min    1.678 s  med    1.682 s   5230.1 GFLOP/s(2n^3)  speedup 0.000  relerr 5.86e-05  split L 0.037 R 0.036 gemm 1.578 P 0.031  plan D48+4/D48/G6  pred 1.690 s (+0.5%)
+plan=D48+2/D48/G6 n=16384  f32  min    1.664 s  med    1.676 s   5246.8 GFLOP/s(2n^3)  speedup 0.000  relerr 5.86e-05  split L 0.037 R 0.036 gemm 1.572 P 0.030  plan D48+2/D48/G6  pred 1.693 s (+1.0%)
+plan=SW/D48+4/D48/G6 n=16384  f32  min    1.700 s  med    1.703 s   5164.7 GFLOP/s(2n^3)  speedup 0.000  relerr 1.08e-04  split L 0.084 R 0.083 gemm 1.468 P 0.069  plan SW/D48+4/D48/G6  pred 1.694 s (-0.5%)
+plan=SW/D48/G3 n=16384  f32  min    1.811 s  med    1.821 s   4831.5 GFLOP/s(2n^3)  speedup 0.000  relerr 3.29e-05  split L 0.084 R 0.083 gemm 1.585 P 0.069  plan SW/D48/G3  pred 1.830 s (+0.5%)
+auto       n=16384  f32  min    1.661 s  med    1.666 s   5280.1 GFLOP/s(2n^3)  speedup 0.000  relerr 5.86e-05  split L 0.038 R 0.037 gemm 1.563 P 0.030  plan D48+3/D48/G6  pred 1.685 s (+1.1%)
+# auto n=2048 f64: plan D48/G6, predicted 0.018 s
+classical  n=2048   f64  min    0.021 s  med    0.021 s    820.4 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.022 P 0.000  plan G  pred 0.021 s (-0.4%)
+dps48@6    n=2048   f64  min    0.018 s  med    0.018 s    968.7 GFLOP/s(2n^3)  speedup 1.181  relerr 1.11e-14  split L 0.001 R 0.001 gemm 0.015 P 0.001  plan D48/G6  pred 0.018 s (-0.1%)
+auto       n=2048   f64  min    0.018 s  med    0.018 s    969.7 GFLOP/s(2n^3)  speedup 1.182  relerr 1.11e-14  split L 0.001 R 0.001 gemm 0.015 P 0.001  plan D48/G6  pred 0.018 s (-0.0%)
+# auto n=4096 f64: plan D48+4/D48/G6, predicted 0.120 s
+classical  n=4096   f64  min    0.162 s  med    0.164 s    835.6 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 0.166 P 0.000  plan G  pred 0.164 s (-0.6%)
+dps48@3    n=4096   f64  min    0.130 s  med    0.132 s   1042.7 GFLOP/s(2n^3)  speedup 1.248  relerr 1.44e-14  split L 0.005 R 0.005 gemm 0.120 P 0.004  plan D48/G3  pred 0.129 s (-1.9%)
+plan=SW/D48/G6 n=4096   f64  min    0.130 s  med    0.132 s   1039.7 GFLOP/s(2n^3)  speedup 1.244  relerr 3.11e-14  split L 0.011 R 0.011 gemm 0.103 P 0.008  plan SW/D48/G6  pred 0.131 s (-0.5%)
+plan=D48+4/D48/G6 n=4096   f64  min    0.119 s  med    0.120 s   1144.5 GFLOP/s(2n^3)  speedup 1.370  relerr 4.77e-14  split L 0.005 R 0.004 gemm 0.108 P 0.004  plan D48+4/D48/G6  pred 0.120 s (-0.3%)
+plan=SW+4/D48/G6 n=4096   f64  min    0.120 s  med    0.121 s   1138.7 GFLOP/s(2n^3)  speedup 1.363  relerr 3.11e-14  split L 0.003 R 0.003 gemm 0.113 P 0.002  plan SW+4/D48/G6  pred 0.120 s (-0.2%)
+auto       n=4096   f64  min    0.120 s  med    0.121 s   1138.5 GFLOP/s(2n^3)  speedup 1.362  relerr 4.77e-14  split L 0.005 R 0.005 gemm 0.108 P 0.004  plan D48+4/D48/G6  pred 0.120 s (-0.8%)
+# auto n=8192 f64: plan D48+3/D48/G6, predicted 0.799 s
+classical  n=8192   f64  min    1.287 s  med    1.370 s    802.4 GFLOP/s(2n^3)  speedup 1.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 1.361 P 0.000  plan G  pred 1.281 s (-6.5%)
+plan=D48/D48/G6 n=8192   f64  min    0.904 s  med    0.905 s   1215.0 GFLOP/s(2n^3)  speedup 1.514  relerr 7.29e-14  split L 0.070 R 0.074 gemm 0.704 P 0.058  plan D48/D48/G6  pred 0.902 s (-0.3%)
+plan=D48+2/D48/G6 n=8192   f64  min    0.799 s  med    0.806 s   1364.5 GFLOP/s(2n^3)  speedup 1.701  relerr 7.29e-14  split L 0.019 R 0.019 gemm 0.754 P 0.016  plan D48+2/D48/G6  pred 0.805 s (-0.1%)
+plan=D48+4/D48/G6 n=8192   f64  min    0.796 s  med    0.799 s   1376.1 GFLOP/s(2n^3)  speedup 1.715  relerr 7.29e-14  split L 0.019 R 0.019 gemm 0.747 P 0.016  plan D48+4/D48/G6  pred 0.803 s (+0.6%)
+plan=D48+4/D48/G3 n=8192   f64  min    0.868 s  med    0.870 s   1263.9 GFLOP/s(2n^3)  speedup 1.575  relerr 7.29e-14  split L 0.019 R 0.018 gemm 0.819 P 0.015  plan D48+4/D48/G3  pred 0.868 s (-0.2%)
+auto       n=8192   f64  min    0.799 s  med    0.805 s   1366.0 GFLOP/s(2n^3)  speedup 1.702  relerr 7.29e-14  split L 0.019 R 0.018 gemm 0.752 P 0.016  plan D48+3/D48/G6  pred 0.799 s (-0.8%)
+# auto n=16384 f64: plan SW/D48+3/D48/G6, predicted 5.721 s
+blk2       n=16384  f64  min   10.691 s  med   11.204 s    785.1 GFLOP/s(2n^3)  speedup 0.000  relerr 0.00e+00  split L 0.000 R 0.000 gemm 11.224 P 0.000  plan B2  pred 11.850 s (+5.8%)
+plan=SW/D48/D48/G6 n=16384  f64  min    6.422 s  med    6.429 s   1368.2 GFLOP/s(2n^3)  speedup 0.000  relerr 1.98e-13  split L 0.527 R 0.554 gemm 4.911 P 0.436  plan SW/D48/D48/G6  pred 6.444 s (+0.2%)
+plan=SW/D48+2/D48/G6 n=16384  f64  min    5.739 s  med    5.757 s   1527.8 GFLOP/s(2n^3)  speedup 0.000  relerr 1.98e-13  split L 0.171 R 0.170 gemm 5.272 P 0.143  plan SW/D48+2/D48/G6  pred 5.768 s (+0.2%)
+plan=SW/D48+4/D48/G6 n=16384  f64  min    5.704 s  med    5.712 s   1540.0 GFLOP/s(2n^3)  speedup 0.000  relerr 1.98e-13  split L 0.172 R 0.170 gemm 5.227 P 0.143  plan SW/D48+4/D48/G6  pred 5.755 s (+0.7%)
+plan=D48/SW+4/D48/G6 n=16384  f64  min    5.970 s  med    5.978 s   1471.5 GFLOP/s(2n^3)  speedup 0.000  relerr 1.96e-13  split L 0.201 R 0.202 gemm 5.409 P 0.167  plan D48/SW+4/D48/G6  pred 6.000 s (+0.4%)
+auto       n=16384  f64  min    5.733 s  med    5.751 s   1529.6 GFLOP/s(2n^3)  speedup 0.000  relerr 1.98e-13  split L 0.171 R 0.170 gemm 5.264 P 0.142  plan SW/D48+3/D48/G6  pred 5.721 s (-0.5%)
+# done 23:07

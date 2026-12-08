@@ -1,0 +1,17 @@
+# P: products -> blocks of C: Perminov's catalog 2x4x8_m51_ZT.json, orientation <8x4x2:51>, blocks row-major; pm_levels.py
+o0:=i6+i13-i24+i28+i29+i38+i39+i41+i43+i46+i47+i49+i50;
+o1:=i1+i5-i13+i16+i24-i28-i41+i44-i47;
+o2:=i2+i3+i6+i18+i26+i28+i29+i43+i47+i49;
+o3:=i1-i2-i3+i9+i12+i27+i31+i39+i42-i47;
+o4:=-i20-i24-i25-i33+i38+i39+i41+i43+i46;
+o5:=i0+i1+i6+i20-i21-i22+i25-i35-i41+i49;
+o6:=-i0+i2+i3-i4-i15-i20-i25-i27-i30-i31+i43;
+o7:=i0+i1-i2-i3+i4+i6+i12+i15+i20-i21+i25+i27+i31-i35+i39+i42+i49;
+o8:=-i3+i11+i15+i16+i20+i30+i31+i32-i34+i50;
+o9:=i1+i3+i5+i10-i12-i15-i20+i21-i31+i34+i36+i39+i49;
+o10:=i7+i10+i11+i17+i20+i33+i39+i41+i46+i48;
+o11:=i1-i7+i8-i20+i21+i34+i36-i41+i49;
+o12:=-i3+i11-i18+i19+i23+i45+i49;
+o13:=i1+i3-i9+i10-i12-i31+i36-i37+i39-i45;
+o14:=i7+i10+i11+i14+i19+i23+i39+i41+i45+i46+i48+i49;
+o15:=i1-i7-i14-i19+i36+i40-i41-i45-i48;

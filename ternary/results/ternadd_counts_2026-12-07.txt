@@ -1,0 +1,152 @@
+# ternadd counts 9c0f4af6+ternadd (uncommitted) Mon Dec  7 09:12:14 EST 2026
+# ternadd label N K method param additions direct/additions detail
+ternadd random_6912x2560_z0.40 6912 2560 direct 0 10612778 1.000 nnz 10619690 zero_fraction 0.3998
+ternadd random_6912x2560_z0.40 6912 2560 table 2 7429029 1.429 tables 2560 joins 7426469
+ternadd random_6912x2560_z0.40 6912 2560 table 3 5524838 1.921 tables 8530 joins 5516308
+ternadd random_6912x2560_z0.40 6912 2560 table 4 4326899 2.453 tables 23040 joins 4303859
+ternadd random_6912x2560_z0.40 6912 2560 table 5 3555619 2.985 tables 59392 joins 3496227
+ternadd random_6912x2560_z0.40 6912 2560 table 6 3084948 3.440 tables 152544 joins 2932404
+ternadd random_6912x2560_z0.40 6912 2560 table 7 2912032 3.644 tables 393224 joins 2518808
+ternadd random_6912x2560_z0.40 6912 2560 table 8 3083243 3.442 tables 879706 joins 2203537
+ternadd random_6912x2560_z0.40 6912 2560 table 9 3322389 3.194 tables 1360054 joins 1962335
+ternadd random_6912x2560_z0.40 6912 2560 table 10 3338595 3.179 tables 1576206 joins 1762389
+ternadd random_6912x2560_z0.40 6912 2560 table 12 3061219 3.467 tables 1589205 joins 1472014
+ternadd random_6912x2560_z0.40 6912 2560 cse 8 3083416 3.442 signals 608906 joins 2474510 groups 320/320 seconds 0.1
+ternadd random_6912x2560_z0.40 6912 2560 cse 16 3334572 3.183 signals 471623 joins 2862949 groups 160/160 seconds 0.3
+ternadd random_6912x2560_z0.40 6912 2560 cse 32 3256446 3.259 signals 495504 joins 2760942 groups 80/80 seconds 0.8
+ternadd random_6912x2560_z0.40 6912 2560 cse 64 3159198 3.359 signals 532587 joins 2626611 groups 40/40 seconds 2.5
+ternadd random_6912x2560_z0.40 6912 2560 cse 128 3059448 3.469 signals 570002 joins 2489446 groups 20/20 seconds 10.0
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_gate 6912 2560 direct 0 10341731 1.000 nnz 10348618 zero_fraction 0.4152
+ternadd L14_gate 6912 2560 table 2 7303644 1.416 tables 2560 joins 7301084
+ternadd L14_gate 6912 2560 table 3 5462858 1.893 tables 8530 joins 5454328
+ternadd L14_gate 6912 2560 table 4 4293473 2.409 tables 23040 joins 4270433
+ternadd L14_gate 6912 2560 table 5 3534604 2.926 tables 59365 joins 3475239
+ternadd L14_gate 6912 2560 table 6 3070952 3.368 tables 152453 joins 2918499
+ternadd L14_gate 6912 2560 table 7 2899607 3.567 tables 391405 joins 2508202
+ternadd L14_gate 6912 2560 table 8 3053250 3.387 tables 858286 joins 2194964
+ternadd L14_gate 6912 2560 table 9 3277627 3.155 tables 1322631 joins 1954996
+ternadd L14_gate 6912 2560 table 10 3302552 3.131 tables 1546654 joins 1755898
+ternadd L14_gate 6912 2560 table 12 3044306 3.397 tables 1577604 joins 1466702
+ternadd L14_gate 6912 2560 cse 8 3053287 3.387 signals 584088 joins 2469199 groups 320/320 seconds 0.1
+ternadd L14_gate 6912 2560 cse 16 3291284 3.142 signals 463649 joins 2827635 groups 160/160 seconds 0.3
+ternadd L14_gate 6912 2560 cse 32 3211100 3.221 signals 488706 joins 2722394 groups 80/80 seconds 0.8
+ternadd L14_gate 6912 2560 cse 64 3112568 3.323 signals 522895 joins 2589673 groups 40/40 seconds 2.2
+ternadd L14_gate 6912 2560 cse 128 3018057 3.427 signals 561396 joins 2456661 groups 20/20 seconds 9.5
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_gate_shuffled 6912 2560 direct 0 10341706 1.000 nnz 10348618 zero_fraction 0.4152
+ternadd L14_gate_shuffled 6912 2560 table 2 7317187 1.413 tables 2560 joins 7314627
+ternadd L14_gate_shuffled 6912 2560 table 3 5479491 1.887 tables 8530 joins 5470961
+ternadd L14_gate_shuffled 6912 2560 table 4 4308568 2.400 tables 23040 joins 4285528
+ternadd L14_gate_shuffled 6912 2560 table 5 3547583 2.915 tables 59392 joins 3488191
+ternadd L14_gate_shuffled 6912 2560 table 6 3081656 3.356 tables 152540 joins 2929116
+ternadd L14_gate_shuffled 6912 2560 table 7 2908892 3.555 tables 391501 joins 2517391
+ternadd L14_gate_shuffled 6912 2560 table 8 3064778 3.374 tables 861743 joins 2203035
+ternadd L14_gate_shuffled 6912 2560 table 9 3291514 3.142 tables 1329429 joins 1962085
+ternadd L14_gate_shuffled 6912 2560 table 10 3316668 3.118 tables 1554404 joins 1762264
+ternadd L14_gate_shuffled 6912 2560 table 12 3056045 3.384 tables 1584037 joins 1472008
+ternadd L14_gate_shuffled 6912 2560 cse 16 3306119 3.128 signals 464960 joins 2841159 groups 160/160 seconds 0.3
+ternadd L14_gate_shuffled 6912 2560 cse 64 3132235 3.302 signals 525924 joins 2606311 groups 40/40 seconds 2.2
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_gate_colperm 6912 2560 direct 0 10341731 1.000 nnz 10348618 zero_fraction 0.4152
+ternadd L14_gate_colperm 6912 2560 table 2 7301869 1.416 tables 2560 joins 7299309
+ternadd L14_gate_colperm 6912 2560 table 3 5462658 1.893 tables 8530 joins 5454128
+ternadd L14_gate_colperm 6912 2560 table 4 4292974 2.409 tables 23040 joins 4269934
+ternadd L14_gate_colperm 6912 2560 table 5 3535130 2.925 tables 59392 joins 3475738
+ternadd L14_gate_colperm 6912 2560 table 6 3070983 3.368 tables 152540 joins 2918443
+ternadd L14_gate_colperm 6912 2560 table 7 2899526 3.567 tables 391405 joins 2508121
+ternadd L14_gate_colperm 6912 2560 table 8 3053461 3.387 tables 858492 joins 2194969
+ternadd L14_gate_colperm 6912 2560 table 9 3278000 3.155 tables 1323066 joins 1954934
+ternadd L14_gate_colperm 6912 2560 table 10 3303294 3.131 tables 1547378 joins 1755916
+ternadd L14_gate_colperm 6912 2560 table 12 3044455 3.397 tables 1577748 joins 1466707
+ternadd L14_gate_colperm 6912 2560 cse 16 3287735 3.146 signals 463044 joins 2824691 groups 160/160 seconds 0.3
+ternadd L14_gate_colperm 6912 2560 cse 64 3114077 3.321 signals 524137 joins 2589940 groups 40/40 seconds 2.2
+# ternadd label N K method param additions direct/additions detail
+ternadd random_2560x6912_z0.40 2560 6912 direct 0 10612367 1.000 nnz 10614927 zero_fraction 0.4001
+ternadd random_2560x6912_z0.40 2560 6912 table 2 7435241 1.427 tables 6912 joins 7428329
+ternadd random_2560x6912_z0.40 2560 6912 table 3 5541003 1.915 tables 23040 joins 5517963
+ternadd random_2560x6912_z0.40 2560 6912 table 4 4369525 2.429 tables 62208 joins 4307317
+ternadd random_2560x6912_z0.40 2560 6912 table 5 3661465 2.898 tables 160314 joins 3501151
+ternadd random_2560x6912_z0.40 2560 6912 table 6 3345035 3.173 tables 410619 joins 2934416
+ternadd random_2560x6912_z0.40 2560 6912 table 7 3455951 3.071 tables 933493 joins 2522458
+ternadd random_2560x6912_z0.40 2560 6912 table 8 3690384 2.876 tables 1482513 joins 2207871
+ternadd random_2560x6912_z0.40 2560 6912 table 9 3720858 2.852 tables 1757857 joins 1963001
+ternadd random_2560x6912_z0.40 2560 6912 table 10 3575512 2.968 tables 1807106 joins 1768406
+ternadd random_2560x6912_z0.40 2560 6912 table 12 3336188 3.181 tables 1864211 joins 1471977
+ternadd random_2560x6912_z0.40 2560 6912 cse 8 3694079 2.873 signals 571712 joins 3122367 groups 864/864 seconds 0.1
+ternadd random_2560x6912_z0.40 2560 6912 cse 16 3695817 2.871 signals 525274 joins 3170543 groups 432/432 seconds 0.3
+ternadd random_2560x6912_z0.40 2560 6912 cse 32 3595400 2.952 signals 580280 joins 3015120 groups 216/216 seconds 0.6
+ternadd random_2560x6912_z0.40 2560 6912 cse 64 3502702 3.030 signals 641218 joins 2861484 groups 108/108 seconds 1.9
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_down 2560 6912 direct 0 10560044 1.000 nnz 10562604 zero_fraction 0.4031
+ternadd L14_down 2560 6912 table 2 7408861 1.425 tables 6858 joins 7402003
+ternadd L14_down 2560 6912 table 3 5528200 1.910 tables 22824 joins 5505376
+ternadd L14_down 2560 6912 table 4 4364005 2.420 tables 61506 joins 4302499
+ternadd L14_down 2560 6912 table 5 3657152 2.888 tables 158145 joins 3499007
+ternadd L14_down 2560 6912 table 6 3336732 3.165 tables 403376 joins 2933356
+ternadd L14_down 2560 6912 table 7 3431318 3.078 tables 909292 joins 2522026
+ternadd L14_down 2560 6912 table 8 3653963 2.890 tables 1446317 joins 2207646
+ternadd L14_down 2560 6912 table 9 3693954 2.859 tables 1731001 joins 1962953
+ternadd L14_down 2560 6912 table 10 3558104 2.968 tables 1789783 joins 1768321
+ternadd L14_down 2560 6912 table 12 3323671 3.177 tables 1851701 joins 1471970
+ternadd L14_down 2560 6912 cse 8 3657161 2.887 signals 570636 joins 3086525 groups 864/864 seconds 0.1
+ternadd L14_down 2560 6912 cse 16 3662909 2.883 signals 520432 joins 3142477 groups 432/432 seconds 0.2
+ternadd L14_down 2560 6912 cse 32 3565673 2.962 signals 574956 joins 2990717 groups 216/216 seconds 0.6
+ternadd L14_down 2560 6912 cse 64 3471733 3.042 signals 635147 joins 2836586 groups 108/108 seconds 1.8
+# ternadd label N K method param additions direct/additions detail
+ternadd random_2560x2560_z0.51 2560 2560 direct 0 3209025 1.000 nnz 3211585 zero_fraction 0.5100
+ternadd random_2560x2560_z0.51 2560 2560 table 2 2424387 1.324 tables 2560 joins 2421827
+ternadd random_2560x2560_z0.51 2560 2560 table 3 1901584 1.688 tables 8530 joins 1893054
+ternadd random_2560x2560_z0.51 2560 2560 table 4 1548056 2.073 tables 23040 joins 1525016
+ternadd random_2560x2560_z0.51 2560 2560 table 5 1322384 2.427 tables 59308 joins 1263076
+ternadd random_2560x2560_z0.51 2560 2560 table 6 1214926 2.641 tables 143557 joins 1071369
+ternadd random_2560x2560_z0.51 2560 2560 table 7 1211596 2.649 tables 285589 joins 926007
+ternadd random_2560x2560_z0.51 2560 2560 table 8 1252243 2.563 tables 439270 joins 812973
+ternadd random_2560x2560_z0.51 2560 2560 table 9 1276365 2.514 tables 551069 joins 725296
+ternadd random_2560x2560_z0.51 2560 2560 table 10 1257633 2.552 tables 605581 joins 652052
+ternadd random_2560x2560_z0.51 2560 2560 table 12 1205116 2.663 tables 660163 joins 544953
+ternadd random_2560x2560_z0.51 2560 2560 cse 8 1252247 2.563 signals 186318 joins 1065929 groups 320/320 seconds 0.0
+ternadd random_2560x2560_z0.51 2560 2560 cse 16 1261727 2.543 signals 170625 joins 1091102 groups 160/160 seconds 0.1
+ternadd random_2560x2560_z0.51 2560 2560 cse 32 1226027 2.617 signals 189818 joins 1036209 groups 80/80 seconds 0.2
+ternadd random_2560x2560_z0.51 2560 2560 cse 64 1187124 2.703 signals 210836 joins 976288 groups 40/40 seconds 0.5
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_q 2560 2560 direct 0 3214596 1.000 nnz 3217156 zero_fraction 0.5091
+ternadd L14_q 2560 2560 table 2 2335549 1.376 tables 2560 joins 2332989
+ternadd L14_q 2560 2560 table 3 1802539 1.783 tables 8530 joins 1794009
+ternadd L14_q 2560 2560 table 4 1464351 2.195 tables 23040 joins 1441311
+ternadd L14_q 2560 2560 table 5 1256833 2.558 tables 59359 joins 1197474
+ternadd L14_q 2560 2560 table 6 1170978 2.745 tables 149314 joins 1021664
+ternadd L14_q 2560 2560 table 7 1195896 2.688 tables 307151 joins 888745
+ternadd L14_q 2560 2560 table 8 1235481 2.602 tables 450524 joins 784957
+ternadd L14_q 2560 2560 table 9 1235774 2.601 tables 532202 joins 703572
+ternadd L14_q 2560 2560 table 10 1199961 2.679 tables 564429 joins 635532
+ternadd L14_q 2560 2560 table 12 1155224 2.783 tables 620768 joins 534456
+ternadd L14_q 2560 2560 cse 8 1236165 2.600 signals 163194 joins 1072971 groups 320/320 seconds 0.0
+ternadd L14_q 2560 2560 cse 16 1221883 2.631 signals 165230 joins 1056653 groups 160/160 seconds 0.1
+ternadd L14_q 2560 2560 cse 32 1193586 2.693 signals 186936 joins 1006650 groups 80/80 seconds 0.2
+ternadd L14_q 2560 2560 cse 64 1161948 2.767 signals 208976 joins 952972 groups 40/40 seconds 0.5
+# ternadd label N K method param additions direct/additions detail
+ternadd L0_gate 6912 2560 direct 0 10764074 1.000 nnz 10770656 zero_fraction 0.3913
+ternadd L0_gate 6912 2560 table 6 2949797 3.649 tables 152544 joins 2797253
+ternadd L0_gate 6912 2560 table 7 2794037 3.853 tables 393779 joins 2400258
+ternadd L0_gate 6912 2560 table 8 2979078 3.613 tables 880029 joins 2099049
+ternadd L0_gate 6912 2560 table 9 3205361 3.358 tables 1336435 joins 1868926
+ternadd L0_gate 6912 2560 cse 16 3209521 3.354 signals 459674 joins 2749847 groups 160/160 seconds 0.3
+ternadd L0_gate 6912 2560 cse 64 3020637 3.564 signals 515597 joins 2505040 groups 40/40 seconds 2.3
+# ternadd label N K method param additions direct/additions detail
+ternadd L29_gate 6912 2560 direct 0 10380260 1.000 nnz 10386952 zero_fraction 0.4130
+ternadd L29_gate 6912 2560 table 6 2986205 3.476 tables 151089 joins 2835116
+ternadd L29_gate 6912 2560 table 7 2825801 3.673 tables 389334 joins 2436467
+ternadd L29_gate 6912 2560 table 8 2999749 3.460 tables 867436 joins 2132313
+ternadd L29_gate 6912 2560 table 9 3219988 3.224 tables 1320688 joins 1899300
+ternadd L29_gate 6912 2560 cse 16 3222438 3.221 signals 458262 joins 2764176 groups 160/160 seconds 0.3
+ternadd L29_gate 6912 2560 cse 64 3067906 3.384 signals 517467 joins 2550439 groups 40/40 seconds 2.3
+# ternadd label N K method param additions direct/additions detail
+ternadd random_6912x2560_z0.40 6912 2560 direct 0 10612778 1.000 nnz 10619690 zero_fraction 0.3998
+ternadd random_6912x2560_z0.40 6912 2560 table 8 3083243 3.442 tables 879706 joins 2203537
+ternadd random_6912x2560_z0.40 6912 2560 cse 256 2973228 3.569 signals 611885 joins 2361343 groups 4/10 seconds 32.6
+# ternadd label N K method param additions direct/additions detail
+ternadd L14_gate 6912 2560 direct 0 10341731 1.000 nnz 10348618 zero_fraction 0.4152
+ternadd L14_gate 6912 2560 table 8 3053250 3.387 tables 858286 joins 2194964
+ternadd L14_gate 6912 2560 cse 256 2916476 3.546 signals 599062 joins 2317413 groups 4/10 seconds 30.9
+# TERNADD_DONE Mon Dec  7 09:14:03 EST 2026

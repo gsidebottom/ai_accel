@@ -1,0 +1,27 @@
+# L: blocks of A -> left factors: Perminov's catalog 2x4x4_m26_ZT.json, orientation <4x4x2:26>, blocks row-major; pm_levels.py
+o0:=i3-i7;
+o1:=i8-i12;
+o2:=i8-i9;
+o3:=i1+i4-i5+i6-i7+i8-i9;
+o4:=i0+i6-i7;
+o5:=i1-i5+i8-i9;
+o6:=i5-i7;
+o7:=i1-i7+i8-i9-i12+i13-i14;
+o8:=i1-i5-i9;
+o9:=i3-i7-i10;
+o10:=i0-i7-i14;
+o11:=i0-i4;
+o12:=i1;
+o13:=-i14;
+o14:=i0+i2-i3;
+o15:=-i6+i7;
+o16:=i7+i15;
+o17:=i1-i7-i10;
+o18:=i12+i14-i15;
+o19:=-i2+i6+i10;
+o20:=i7+i14;
+o21:=i3-i7+i8-i11-i12-i14+i15;
+o22:=i1-i7+i8-i9-i12+i13-i14;
+o23:=i1-i7;
+o24:=i8-i12-i14+i15;
+o25:=-i10+i11;

@@ -1,0 +1,17 @@
+# mlx_stream plain 8192x4096x12288,8192x12288x4096,4096x4096x4096 mlx 0.32.5 Fri Dec  4 13:34:27 2026
+plain 8192x4096x12288 maxdiff 0 mlx 111.23 steel 110.70
+plain 8192x12288x4096 maxdiff 0 mlx 112.46 steel 112.70
+plain 4096x4096x4096 maxdiff 0 mlx 18.47 steel 18.64
+# mlx_stream stream 8192x4096x12288,8192x12288x4096,4096x4096x4096 W,W/W,D48 mlx 0.32.5 Fri Dec  4 13:34:33 2026
+W nnz per factor: left 2.00 right 2.00
+  8192x4096x12288 err/mlx stream 4.59 fused 4.59 maxdiff(stream-fused) 0 | mlx 110.26 fused 101.18 fused_gemm 96.21 stream 131.44 stream_gemm 129.15
+  8192x12288x4096 err/mlx stream 4.59 fused 4.59 maxdiff(stream-fused) 0 | mlx 111.94 fused 102.22 fused_gemm 97.09 stream 139.25 stream_gemm 137.77
+  4096x4096x4096 err/mlx stream 4.58 fused 4.58 maxdiff(stream-fused) 0 | mlx 18.60 fused 17.50 fused_gemm 16.35 stream 22.19 stream_gemm 21.57
+W/W nnz per factor: left 4.00 right 4.00
+  8192x4096x12288 err/mlx stream 12.17 fused 12.17 maxdiff(stream-fused) 0 | mlx 109.94 fused 92.08 fused_gemm 84.76 stream 174.35 stream_gemm 170.85
+  8192x12288x4096 err/mlx stream 12.16 fused 12.16 maxdiff(stream-fused) 0.0312 | mlx 112.19 fused 93.33 fused_gemm 85.01 stream 220.76 stream_gemm 225.94
+  4096x4096x4096 err/mlx stream 12.18 fused 12.18 maxdiff(stream-fused) 0 | mlx 18.65 fused 16.29 fused_gemm 14.26 stream 28.56 stream_gemm 27.97
+D48 nnz per factor: left 5.50 right 7.17
+  8192x4096x12288 err/mlx stream 4.94 fused 4.94 maxdiff(stream-fused) 0.0156 | mlx 110.50 fused 89.95 fused_gemm 83.08 stream 259.52 stream_gemm 256.39
+  8192x12288x4096 err/mlx stream 4.94 fused 4.94 maxdiff(stream-fused) 0.0156 | mlx 112.19 fused 91.36 fused_gemm 83.47 stream 348.72 stream_gemm 348.29
+  4096x4096x4096 err/mlx stream 4.94 fused 4.94 maxdiff(stream-fused) 0.0156 | mlx 18.60 fused 16.02 fused_gemm 13.95 stream 42.18 stream_gemm 41.95

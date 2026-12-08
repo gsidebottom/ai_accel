@@ -1,0 +1,9 @@
+# P: products -> blocks of C: Perminov's catalog 2x4x4_m26_ZT.json, orientation <4x4x2:26>, blocks row-major; pm_levels.py
+o0:=i4+i9+i12+i14+i15+i17+i19;
+o1:=i0+i10-i12+i13-i14+i20-i23;
+o2:=i2+i3+i5+i6+i12+i15+i23;
+o3:=-i2-i3+i4-i5+i10+i11-i12+i13+i20-i23;
+o4:=-i2-i5-i6+i8+i17-i23+i25;
+o5:=i0+i2+i9+i18+i21+i24-i25;
+o6:=i1-i2-i5-i6+i7+i8-i12+i16+i20+i22-i23+i24;
+o7:=i2-i7+i12-i13-i16+i18-i20+i23;

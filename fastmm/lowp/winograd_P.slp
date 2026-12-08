@@ -1,0 +1,12 @@
+# Strassen-Winograd (gen_kernels.py's SW_P, --sw winograd); blocks row-major, i0 = X11 .. i3 = X22
+t1:=i0+i1;
+t2:=i0+i5;
+t3:=t2+i6;
+t4:=t2+i4;
+t5:=t4+i2;
+t6:=t3-i3;
+t7:=t3+i4;
+o0:=t1;
+o1:=t5;
+o2:=t6;
+o3:=t7;

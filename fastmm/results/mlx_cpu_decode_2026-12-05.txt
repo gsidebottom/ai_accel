@@ -1,0 +1,11 @@
+# lowp/mlx_cpu_decode.py decode 36 FRACS {bf16,q}: one-row products in a chain of 36 x (4096->12288, 12288->4096),
+# the output columns split between MLX's CPU stream and the GPU; M4 Pro, mlx 0.32.5, 2026-12-05 (median of 9)
+decode bf16 36 layers (up+down) cpu_cols 0.000 30.12 ms 241 GB/s of weights 418 us/call
+decode bf16 36 layers (up+down) cpu_cols 0.050 36.73 ms 197 GB/s of weights 510 us/call
+decode bf16 36 layers (up+down) cpu_cols 0.100 52.56 ms 138 GB/s of weights 730 us/call
+decode bf16 36 layers (up+down) cpu_cols 0.150 73.44 ms 99 GB/s of weights 1020 us/call
+decode q 36 layers (up+down) cpu_cols 0.000 8.82 ms 231 GB/s of weights 122 us/call
+decode q 36 layers (up+down) cpu_cols 0.020 51.09 ms 40 GB/s of weights 710 us/call
+# MLX's CPU kernels on 4096x4096 (min of 3): quantized_matmul 3.3 GFLOP/s at M = 1, 32, 128; dequantize+BF16 product
+# 25-27 ms; BF16 product M=1 1.85 ms (GPU 0.33), M=32 0.83 ms (GPU 1.21), M=128 1.68 ms (GPU 1.77).
+# NEGATIVE for decode: the GPU alone already streams the weights at 231-241 GB/s of the chip's ~273 GB/s.

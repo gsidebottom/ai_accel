@@ -1,0 +1,109 @@
+# the classical split, Rust against C: plans, predicted times, results bit for bit; 2026-11-26 19:53; Apple M4 Pro; logic bd927dd + working tree
+## a calibration cut off at 1024: sizes beyond its plans split once or twice  [FMM_CALIB_DIR=build/calib_cut; features cbench; sizes 1500 3000 5000 6000 9000 12000]  19:53
+f32 1500           ld=1500  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.002483 / 0.002483  results identical  rel. difference from Accelerate 1.90e-06
+f32 3000           ld=3000  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.014446 / 0.014446  results identical  rel. difference from Accelerate 2.79e-06
+f32 5000           ld=5000  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.072306 / 0.072306  results identical  rel. difference from Accelerate 3.34e-06
+f32 6000           ld=6000  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.115565 / 0.115565  results identical  rel. difference from Accelerate 4.00e-06
+f32 9000           ld=9000  budget 0    plan rust G                              c G                              predicted 0.480516 / 0.480516  results identical  rel. difference from Accelerate 0.00e+00
+f32 12000          ld=12000 budget 0    plan rust C2/C2/D48/G6                   c C2/C2/D48/G6                   predicted 0.924524 / 0.924524  results identical  rel. difference from Accelerate 5.96e-06
+f32 4096           ld=4160  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.034496 / 0.034496  results identical  rel. difference from Accelerate 2.90e-06
+f32 8192           ld=8192  budget 4    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.275972 / 0.275972  results identical  rel. difference from Accelerate 4.51e-06
+f32 3456x3456x1728 ld=3464  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.011698 / 0.011698  results identical  rel. difference from Accelerate 2.56e-06
+f32 1000x3000x2000 ld=3008  budget 0    plan rust D48/G6 padded to 1024x3008x2016 c D48/G6 padded to 1024x3008x2016 predicted 0.005388 / 0.005388  results identical  rel. difference from Accelerate 2.83e-06
+f32 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.005664 / 0.005664  results identical  rel. difference from Accelerate 3.29e-06
+f32 6912x6912x3456 ld=6920  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.093585 / 0.093585  results identical  rel. difference from Accelerate 4.09e-06
+f64 1500           ld=1500  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.007245 / 0.007245  results identical  rel. difference from Accelerate 4.23e-15
+f64 3000           ld=3000  budget 0    plan rust D48/G4                         c D48/G4                         predicted 0.049803 / 0.049803  results identical  rel. difference from Accelerate 5.00e-15
+f64 5000           ld=5000  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.241507 / 0.241507  results identical  rel. difference from Accelerate 6.04e-15
+f64 6000           ld=6000  budget 0    plan rust C2/D48/G4                      c C2/D48/G4                      predicted 0.398422 / 0.398422  results identical  rel. difference from Accelerate 7.54e-15
+f64 9000           ld=9000  budget 0    plan rust C2/C2/D48/G6 blocks padded to 2252 c C2/C2/D48/G6 blocks padded to 2252 predicted 1.635441 / 1.635441  results identical  rel. difference from Accelerate 8.13e-15
+f64 12000          ld=12000 budget 0    plan rust C2/C2/D48/G4                   c C2/C2/D48/G4                   predicted 3.187372 / 3.187372  results identical  rel. difference from Accelerate 1.10e-14
+f64 4096           ld=4160  budget 0    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.115208 / 0.115208  results identical  rel. difference from Accelerate 6.34e-15
+f64 8192           ld=8192  budget 4    plan rust C2/D48+4/D48/G6                c C2/D48+4/D48/G6                predicted 0.921661 / 0.921661  results identical  rel. difference from Accelerate 8.10e-15
+f64 3456x3456x1728 ld=3464  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.036979 / 0.036979  results identical  rel. difference from Accelerate 5.48e-15
+f64 1000x3000x2000 ld=3008  budget 0    plan rust D48/G6 padded to 1024x3008x2016 c D48/G6 padded to 1024x3008x2016 predicted 0.014943 / 0.014943  results identical  rel. difference from Accelerate 5.05e-15
+f64 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.017691 / 0.017691  results identical  rel. difference from Accelerate 6.38e-15
+f64 6912x6912x3456 ld=6920  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.295830 / 0.295830  results identical  rel. difference from Accelerate 7.37e-15
+all identical
+# exit 0  19:53
+## the full calibration with 7% of the memory allowed: plans that do not fit  [FMM_CALIB_DIR=results FMM_MEM_FRACTION=0.07; features cbench; sizes 5000 6912 9000 13824]  19:53
+f32 5000           ld=5000  budget 0    plan rust SW+4/D48/G6                    c SW+4/D48/G6                    predicted 0.060457 / 0.060457  results identical  rel. difference from Accelerate 3.73e-06
+f32 6912           ld=6912  budget 0    plan rust R363+4/R633/G6                 c R363+4/R633/G6                 predicted 0.135631 / 0.135631  results identical  rel. difference from Accelerate 4.71e-06
+f32 9000           ld=9000  budget 0    plan rust C2/D48/G6                      c C2/D48/G6                      predicted 0.364503 / 0.364503  results identical  rel. difference from Accelerate 5.91e-06
+f32 13824          ld=13824 budget 0    plan rust C2/C2/R363/G6                  c C2/C2/R363/G6                  predicted 1.308027 / 1.308027  results identical  rel. difference from Accelerate 5.82e-06
+f32 4096           ld=4160  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.034496 / 0.034496  results identical  rel. difference from Accelerate 3.11e-06
+f32 8192           ld=8192  budget 4    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.227932 / 0.227932  results identical  rel. difference from Accelerate 4.75e-06
+f32 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.011197 / 0.011197  results identical  rel. difference from Accelerate 2.44e-06
+f32 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.003403 / 0.003403  results identical  rel. difference from Accelerate 0.00e+00
+f32 2048x4096x1024 ld=4104  budget 0    plan rust G                              c G                              predicted 0.005182 / 0.005182  results identical  rel. difference from Accelerate 0.00e+00
+f32 6912x6912x3456 ld=6920  budget 0    plan rust SW+4/D48/G6                    c SW+4/D48/G6                    predicted 0.077823 / 0.077823  results identical  rel. difference from Accelerate 5.28e-06
+f64 5000           ld=5000  budget 0    plan rust SW+4/D48/G6                    c SW+4/D48/G6                    predicted 0.212502 / 0.212502  results identical  rel. difference from Accelerate 7.86e-15
+f64 6912           ld=6912  budget 0    plan rust C2/R363/G4                     c C2/R363/G4                     predicted 0.571307 / 0.571307  results identical  rel. difference from Accelerate 7.19e-15
+f64 9000           ld=9000  budget 0    plan rust C2/D48+4/D48/G6 blocks padded to 4512 c C2/D48+4/D48/G6 blocks padded to 4512 predicted 1.295238 / 1.295238  results identical  rel. difference from Accelerate 9.63e-15
+f64 13824          ld=13824 budget 0    plan rust G                              c G                              predicted 6.758779 / 6.758779  results identical  rel. difference from Accelerate 0.00e+00
+f64 4096           ld=4160  budget 0    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.115208 / 0.115208  results identical  rel. difference from Accelerate 7.48e-15
+f64 8192           ld=8192  budget 4    plan rust C2/D48+4/D48/G6                c C2/D48+4/D48/G6                predicted 0.921661 / 0.921661  results identical  rel. difference from Accelerate 8.75e-15
+f64 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.035907 / 0.035907  results identical  rel. difference from Accelerate 5.07e-15
+f64 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.014220 / 0.014220  results identical  rel. difference from Accelerate 0.00e+00
+f64 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.017691 / 0.017691  results identical  rel. difference from Accelerate 5.83e-15
+f64 6912x6912x3456 ld=6920  budget 0    plan rust D48+3/R363/G6                  c D48+3/R363/G6                  predicted 0.257807 / 0.257807  results identical  rel. difference from Accelerate 8.10e-15
+all identical
+# exit 0  19:54
+## the full calibration, beyond its range  [FMM_CALIB_DIR=results; features cbench; sizes 16000]  19:54
+f32 16000          ld=16000 budget 0    plan rust C2/D48+4/D48/G6                c C2/D48+4/D48/G6                predicted 1.712219 / 1.712219  results identical  rel. difference from Accelerate 6.94e-06
+f32 4096           ld=4160  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.034496 / 0.034496  results identical  rel. difference from Accelerate 3.17e-06
+f32 8192           ld=8192  budget 4    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.227932 / 0.227932  results identical  rel. difference from Accelerate 5.25e-06
+f32 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.011197 / 0.011197  results identical  rel. difference from Accelerate 2.90e-06
+f32 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.003403 / 0.003403  results identical  rel. difference from Accelerate 0.00e+00
+f32 2048x4096x1024 ld=4104  budget 0    plan rust G                              c G                              predicted 0.005182 / 0.005182  results identical  rel. difference from Accelerate 0.00e+00
+f32 6912x6912x3456 ld=6920  budget 0    plan rust SW+4/D48/G6                    c SW+4/D48/G6                    predicted 0.077823 / 0.077823  results identical  rel. difference from Accelerate 4.02e-06
+f64 16000          ld=16000 budget 0    plan rust C2/D48+3/D48/G6                c C2/D48+3/D48/G6                predicted 5.887820 / 5.887820  results identical  rel. difference from Accelerate 1.49e-14
+f64 4096           ld=4160  budget 0    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.115208 / 0.115208  results identical  rel. difference from Accelerate 6.76e-15
+f64 8192           ld=8192  budget 4    plan rust D48+3/D48/G6                   c D48+3/D48/G6                   predicted 0.789755 / 0.789755  results identical  rel. difference from Accelerate 9.46e-15
+f64 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.035907 / 0.035907  results identical  rel. difference from Accelerate 5.52e-15
+f64 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.014220 / 0.014220  results identical  rel. difference from Accelerate 0.00e+00
+f64 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.017691 / 0.017691  results identical  rel. difference from Accelerate 6.04e-15
+f64 6912x6912x3456 ld=6920  budget 0    plan rust D48+3/R363/G6                  c D48+3/R363/G6                  predicted 0.257807 / 0.257807  results identical  rel. difference from Accelerate 8.45e-15
+all identical
+# exit 0  19:55
+## with the GPU, 7% of the memory allowed  [FMM_CALIB_DIR=results FMM_MEM_FRACTION=0.07; features cbench,gpu; sizes 6912 9000]  19:55
+f32 6912           ld=6912  budget 0    plan rust R363/G6M                       c R363/G6M                       predicted 0.074952 / 0.074952  results identical  rel. difference from Accelerate 4.18e-06
+f32 9000           ld=9000  budget 0    plan rust D48/G6M                        c D48/G6M                        predicted 0.159371 / 0.159371  results identical  rel. difference from Accelerate 5.18e-06
+f32 4096           ld=4160  budget 0    plan rust D48/G6M                        c D48/G6M                        predicted 0.019916 / 0.019916  results identical  rel. difference from Accelerate 3.87e-06
+f32 8192           ld=8192  budget 4    plan rust D48/G6M                        c D48/G6M                        predicted 0.122638 / 0.122638  results identical  rel. difference from Accelerate 4.30e-06
+f32 3456           ld=3456  budget -1   plan rust K32/G6M                        c K32/G6M                        predicted 0.012028 / 0.012028  results identical  rel. difference from Accelerate 0.00e+00
+f32 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.011197 / 0.011197  results identical  rel. difference from Accelerate 2.68e-06
+f32 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.003403 / 0.003403  results identical  rel. difference from Accelerate 0.00e+00
+f32 2048x4096x1024 ld=4104  budget 0    plan rust G                              c G                              predicted 0.005182 / 0.005182  results identical  rel. difference from Accelerate 0.00e+00
+f32 6912x6912x3456 ld=6920  budget 0    plan rust D48/G6M                        c D48/G6M                        predicted 0.043130 / 0.043130  results identical  rel. difference from Accelerate 4.54e-06
+f64 6912           ld=6912  budget 0    plan rust C2/R363/G4                     c C2/R363/G4                     predicted 0.571307 / 0.571307  results identical  rel. difference from Accelerate 6.97e-15
+f64 9000           ld=9000  budget 0    plan rust C2/D48+4/D48/G6 blocks padded to 4512 c C2/D48+4/D48/G6 blocks padded to 4512 predicted 1.295238 / 1.295238  results identical  rel. difference from Accelerate 8.80e-15
+f64 4096           ld=4160  budget 0    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.115208 / 0.115208  results identical  rel. difference from Accelerate 6.65e-15
+f64 8192           ld=8192  budget 4    plan rust C2/D48+4/D48/G6                c C2/D48+4/D48/G6                predicted 0.921661 / 0.921661  results identical  rel. difference from Accelerate 8.90e-15
+f64 3456           ld=3456  budget -1   plan rust SW+4/R363/G6                   c SW+4/R363/G6                   predicted 0.069908 / 0.069908  results identical  rel. difference from Accelerate 5.09e-15
+f64 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.035907 / 0.035907  results identical  rel. difference from Accelerate 6.11e-15
+f64 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.014220 / 0.014220  results identical  rel. difference from Accelerate 0.00e+00
+f64 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.017691 / 0.017691  results identical  rel. difference from Accelerate 5.00e-15
+f64 6912x6912x3456 ld=6920  budget 0    plan rust D48+3/R363/G6                  c D48+3/R363/G6                  predicted 0.257807 / 0.257807  results identical  rel. difference from Accelerate 8.14e-15
+all identical
+# exit 0  19:55
+## with the GPU, beyond the range  [FMM_CALIB_DIR=results; features cbench,gpu; sizes 16000]  19:55
+f32 16000          ld=16000 budget 0    plan rust C2/D48/G6M                     c C2/D48/G6M                     predicted 0.920413 / 0.920413  results identical  rel. difference from Accelerate 6.63e-06
+f32 4096           ld=4160  budget 0    plan rust D48/G6M                        c D48/G6M                        predicted 0.019916 / 0.019916  results identical  rel. difference from Accelerate 3.17e-06
+f32 8192           ld=8192  budget 4    plan rust D48/G6M                        c D48/G6M                        predicted 0.122638 / 0.122638  results identical  rel. difference from Accelerate 4.62e-06
+f32 3456           ld=3456  budget -1   plan rust K32/G6M                        c K32/G6M                        predicted 0.012028 / 0.012028  results identical  rel. difference from Accelerate 0.00e+00
+f32 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.011197 / 0.011197  results identical  rel. difference from Accelerate 2.72e-06
+f32 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.003403 / 0.003403  results identical  rel. difference from Accelerate 0.00e+00
+f32 2048x4096x1024 ld=4104  budget 0    plan rust G                              c G                              predicted 0.005182 / 0.005182  results identical  rel. difference from Accelerate 0.00e+00
+f32 6912x6912x3456 ld=6920  budget 0    plan rust D48/G6M                        c D48/G6M                        predicted 0.043130 / 0.043130  results identical  rel. difference from Accelerate 4.06e-06
+f64 16000          ld=16000 budget 0    plan rust C2/D48+3/D48/G6                c C2/D48+3/D48/G6                predicted 5.887820 / 5.887820  results identical  rel. difference from Accelerate 1.35e-14
+f64 4096           ld=4160  budget 0    plan rust D48+4/D48/G6                   c D48+4/D48/G6                   predicted 0.115208 / 0.115208  results identical  rel. difference from Accelerate 7.40e-15
+f64 8192           ld=8192  budget 4    plan rust D48+3/D48/G6                   c D48+3/D48/G6                   predicted 0.789755 / 0.789755  results identical  rel. difference from Accelerate 9.09e-15
+f64 3456           ld=3456  budget -1   plan rust SW+4/R363/G6                   c SW+4/R363/G6                   predicted 0.069908 / 0.069908  results identical  rel. difference from Accelerate 5.59e-15
+f64 3456x3456x1728 ld=3464  budget 0    plan rust R363/G6                        c R363/G6                        predicted 0.035907 / 0.035907  results identical  rel. difference from Accelerate 5.56e-15
+f64 1000x3000x2000 ld=3008  budget 0    plan rust G                              c G                              predicted 0.014220 / 0.014220  results identical  rel. difference from Accelerate 0.00e+00
+f64 2048x4096x1024 ld=4104  budget 0    plan rust D48/G6                         c D48/G6                         predicted 0.017691 / 0.017691  results identical  rel. difference from Accelerate 5.17e-15
+f64 6912x6912x3456 ld=6920  budget 0    plan rust D48+3/R363/G6                  c D48+3/R363/G6                  predicted 0.257807 / 0.257807  results identical  rel. difference from Accelerate 7.59e-15
+all identical
+# exit 0  19:56
+# done 19:56; 92 cases identical of 92, 23 of them split

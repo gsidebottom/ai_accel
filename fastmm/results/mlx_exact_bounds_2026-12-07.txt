@@ -1,0 +1,26 @@
+# mlx_exact bounds f03ba627 (uncommitted) Mon Dec  7 22:50:44 EST 2026
+# bounds plan grid rank dyadic maxL_bits maxR_bits eL_max eR_max eP_max worst_product_per_K/k K_max exact_at_K=2560 exact_at_K=6912 certificate_row_sum_max
+bounds S 2x2x2 7 yes 9 2 0 0 0 512 65534 yes yes 4194303
+bounds W 2x2x2 7 yes 10 3 0 0 0 1152 29126 yes yes 2796202
+bounds SWd 2x2x2 7 yes 11 4 2 2 4 3456 9708 yes yes 621378
+bounds S/S 4x4x4 49 yes 10 3 0 0 0 2048 32764 yes yes 1048575
+bounds W/W 4x4x4 49 yes 12 5 0 0 0 10368 6472 yes no 466033
+bounds S/S/S 8x8x8 343 yes 11 4 0 0 0 8192 16376 yes yes 262143
+bounds D48 4x4x4 48 yes 11 6 1 3 4 18432 3640 yes no 233016
+bounds D48r 4x4x4 48 yes 12 5 1 0 3 16384 4092 yes no 262143
+bounds D48/S 8x8x8 336 yes 12 7 1 3 4 73728 1816 no no 58254
+bounds R336 3x3x6 40 yes 10 4 0 2 3 6912 7281 yes yes 621378
+bounds R363 3x6x3 40 yes 11 4 1 2 3 12800 7860 yes yes 559240
+bounds R633 6x3x3 40 yes 11 3 2 0 3 6912 7281 yes yes 466033
+bounds PM2x4x4 2x4x4 26 yes 10 3 0 0 0 2048 32764 yes yes 1198372
+bounds PM4x4x2 4x4x2 26 yes 10 3 0 0 0 2048 32764 yes yes 1398101
+bounds PM4x2x4 4x2x4 26 yes 10 3 0 0 0 3072 10922 yes yes 932067
+bounds PM4x4x8 4x4x8 96 yes 11 4 0 0 0 7040 9532 yes yes 508400
+bounds PM8x4x4 8x4x4 96 yes 11 4 0 0 0 11520 5824 yes no 372827
+bounds PM4x8x4 4x8x4 96 yes 11 4 0 0 0 13824 9704 yes yes 466033
+bounds PM8x4x8 8x4x8 180 yes 12 4 0 0 0 18432 3640 yes no 233016
+bounds PM4x8x8 4x8x8 180 yes 11 6 0 0 0 16896 7936 yes yes 144631
+bounds PM8x8x4 8x8x4 180 yes 13 5 0 0 0 30720 4368 yes no 174762
+bounds PM8x8x8 8x8x8 343 yes 11 4 0 0 0 8192 16376 yes yes 262143
+bounds B2 2x2x2 8 yes 8 1 0 0 0 128 262142 yes yes 16777215
+bounds B4 4x4x4 64 yes 8 1 0 0 0 128 524284 yes yes 16777215
