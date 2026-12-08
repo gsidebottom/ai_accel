@@ -14,7 +14,9 @@ output (up to near-ties between a pass of one row and a pass of several).
 
 Run with the mlx-lowp venv; --timeout stops the process (SIGALRM) after that many seconds."""
 import argparse
+import os
 import signal
+import sys
 import time
 
 import mlx.core as mx
@@ -23,6 +25,22 @@ from mlx.utils import tree_flatten
 from mlx_lm import load
 from mlx_lm.generate import generate_step, speculative_generate_step
 from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "energy"))
+try:                                # component joules of every timed generation (energy/ioenergy.c), if built
+    from ioenergy import Meter
+    METER = Meter()
+except (ImportError, OSError):
+    METER = None
+
+
+def energy_line(pi, arm, k, e0, secs, ngen):
+    """the genJ line of one timed generation: joules since the reading e0, per token, and by component"""
+    if METER is None:
+        return
+    e = METER.read() - e0
+    print(f"genJ {pi} {arm} {k} {e.sum():.2f} {e.sum() / ngen * 1e3:.1f} {e.sum() / secs:.2f} "
+          + " ".join(f"{x:.2f}" for x in e), flush=True)
 
 
 class OnCPU:
@@ -154,6 +172,8 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
           f"draft context {DL} draft blocks {len(draft.model.layers)}")
     print("# gen prompt arm k seconds ms_per_token speedup from_draft target_passes first_mismatch(0=none)",
           flush=True)
+    if METER:
+        print("# genJ prompt arm k joules mJ_per_token watts " + " ".join(f"{c}_J" for c in Meter.SHORT), flush=True)
     stride = max(1, (len(ids) - 1000 - L - 1) // max(1, nprompts))
     drafts = {"gpu": draft, "cpu": OnCPU(draft)}
     for pi in range(nprompts):
@@ -166,15 +186,19 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
         tb = None
         for rd in range(2):                     # the first pass over the baseline warms up; the second is kept
             mx.synchronize()
+            e0 = METER.read() if METER else None
             t0 = time.perf_counter()
             ref = [int(t) for t, _ in generate_step(last, model, max_tokens=ngen, prompt_cache=mcache)]
             tb = time.perf_counter() - t0
             mx.synchronize()
+            if rd:
+                energy_line(pi, "base", 0, e0, tb, ngen)
             rewind(mcache, L - 1)
         print(f"gen {pi} base 0 {tb:.3f} {tb / ngen * 1e3:.2f} 1.000 0 {ngen} 0", flush=True)
         for dev in devs:
             for k in ks:
                 mx.synchronize()
+                e0 = METER.read() if METER else None
                 t0 = time.perf_counter()
                 out, fd = [], 0
                 for t, _, from_draft in speculative_generate_step(
@@ -184,6 +208,7 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
                     fd += bool(from_draft)
                 ts = time.perf_counter() - t0
                 mx.synchronize()
+                energy_line(pi, dev, k, e0, ts, ngen)
                 rewind(mcache, L - 1)
                 rewind(dcache, DL)
                 first = next((i + 1 for i, (a, b) in enumerate(zip(ref, out)) if a != b), 0)
@@ -191,6 +216,7 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
                       f"{first}", flush=True)
         for tau in taus:
             mx.synchronize()
+            e0 = METER.read() if METER else None
             t0 = time.perf_counter()
             out, fd = [], 0
             for t, from_draft in spec_adaptive(last, model, draft, mcache, dcache, kmax, tau, ngen):
@@ -198,6 +224,7 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
                 fd += bool(from_draft)
             ts = time.perf_counter() - t0
             mx.synchronize()
+            energy_line(pi, f"tau{tau:g}", kmax, e0, ts, ngen)
             rewind(mcache, L - 1)
             rewind(dcache, DL)
             first = next((i + 1 for i, (a, b) in enumerate(zip(ref, out)) if a != b), 0)

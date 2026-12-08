@@ -317,10 +317,18 @@ def cmd_decode(a):
     from mlx_lm.models.cache import make_prompt_cache
     model, cfg, st, arms = load(a)
     print("# decode context arm ms_per_token_least ms_per_token_largest tokens_per_s over_first_arm")
+    try:                            # component joules of the least-time round (energy/ioenergy.c), if built
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "energy"))
+        from ioenergy import Meter
+        meter = Meter()
+        print("# decodeJ context arm mJ_per_token watts " + " ".join(f"{c}_mJ" for c in Meter.SHORT))
+    except (ImportError, OSError):
+        meter = None
     for C in a.context:
         toks = tokens(cfg, C + a.steps, a.seed)
         fast = next((arm for arm in arms if arm.kind in ("dense", "unpack") and not arm.act8 and not arm.thr), arms[0])
         ts = {arm.name: [] for arm in arms}
+        es = {}
         for rnd in range(a.rounds + 1):
             for arm in arms:
                 cache = make_prompt_cache(model)
@@ -329,20 +337,27 @@ def cmd_decode(a):
                 st.install(arm)
                 mx.eval(model(toks[:, C:C + 1], cache=cache))
                 mx.synchronize()
+                e0 = meter.read() if meter else None
                 t = time.perf_counter()
                 for i in range(1, a.steps):
                     mx.eval(model(toks[:, C + i:C + i + 1], cache=cache))
                 mx.synchronize()
                 dt = (time.perf_counter() - t) / (a.steps - 1)
+                ej = (meter.read() - e0) / (a.steps - 1) if meter else None
                 arm.reset()
                 fast.reset()
                 if rnd:
                     ts[arm.name].append(dt)
+                    if meter and dt == min(ts[arm.name]):
+                        es[arm.name] = ej
         lo = {n: min(v) for n, v in ts.items()}
         for arm in arms:
             n = arm.name
             print(f"decode {C} {n} {lo[n] * 1e3:.2f} {max(ts[n]) * 1e3:.2f} {1 / lo[n]:.1f} {lo[arms[0].name] / lo[n]:.3f}",
                   flush=True)
+            if meter:
+                print(f"decodeJ {C} {n} {es[n].sum() * 1e3:.1f} {es[n].sum() / lo[n]:.2f} "
+                      + " ".join(f"{x * 1e3:.1f}" for x in es[n]), flush=True)
 
 
 def main():

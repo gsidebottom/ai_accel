@@ -439,6 +439,13 @@ def ttft(model_dir, parquet, arms, lens, rounds, reps_tune, tune_rounds=2):
     STATE["use"] = tune(plans, ms, kns, reps_tune, tune_rounds, lambda s: print(s, flush=True))
     wrapped = Peeling(model)
     print("# ttft S arm round ms peak_GB first_token fused_calls native_calls")
+    try:                            # component joules of the timed window (energy/ioenergy.c), if the library is built
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "energy"))
+        from ioenergy import Meter
+        meter = Meter()
+        print("# ttftJ S arm round joules watts " + " ".join(f"{c}_J" for c in Meter.SHORT))
+    except (ImportError, OSError):
+        meter = None
     off = 1000                      # start inside the text, away from the file's opening
     cpeak = {}                      # the unmodified model's peak per length (GB), for "@" limits
     default_limit = mx.set_memory_limit(1 << 62)
@@ -456,10 +463,14 @@ def ttft(model_dir, parquet, arms, lens, rounds, reps_tune, tune_rounds=2):
                 STATE["calls"] = [0, 0]
                 mx.clear_cache()
                 mx.reset_peak_memory()
+                e0 = meter.read() if meter else None
                 t0 = time.perf_counter()
                 # generate_step yields y.item(), which waits for the GPU, so the time is complete
                 y, _ = next(generate_step(prompt, wrapped, max_tokens=1, prefill_step_size=steps[S]))
                 t = time.perf_counter() - t0
+                if meter:
+                    e = meter.read() - e0
+                    print(f"ttftJ {S} {arm} {rd} {e.sum():.2f} {e.sum() / t:.2f} " + " ".join(f"{x:.2f}" for x in e))
                 # generate_step queued its next decode step before yielding; finish it outside the
                 # timed window so it does not run inside the next arm's time
                 mx.synchronize()

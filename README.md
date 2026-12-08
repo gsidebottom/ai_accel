@@ -16,6 +16,7 @@ reference, never against the vendor's product.
 | `fastmm/rust/` | The same library as a Rust crate (`fmm`), bit for bit equal to the C library, with a GPU feature; also the programs `lowperr` (16-bit error of scheme levels) and `ternadd` (addition counts for ternary matrices). |
 | `fastmm/lowp/` | Low-precision and LLM work on MLX: scheme levels as fused Metal kernels inside mlx-lm's layers, prefill timing, the CPU and GPU row split, speculative decoding, exact integer schemes for ternary models, and BitNet prefill. |
 | `ternary/` | 1.58-bit (ternary) models: unpacking BitNet's weights, addition counts, and the prefill results. |
+| `energy/` | An energy meter for Apple silicon that needs no root: IOReport's per-component estimates (CPU, GPU, memory) and the measured power into the machine, checked against each other (`energy/README.md`). |
 | `dps48/` | The straight-line programs of the rank-48 4x4 scheme that the library and the tools read (`dps48/README.md` has the sources and licences). |
 | `doc/` | `fastmm_plan.md`, the running log of the work since 2026-10-24 (every result, negative ones included); the report `matmul_mixed_levels.pdf`; the accuracy study `matmul_4x4_rank48_accurate262.pdf`. |
 
@@ -43,6 +44,17 @@ Ternary models (BitNet b1.58 2B):
 - Lookup tables cut the additions of a ternary product 3.6x; trained weights share no more structure than
   shuffled ones (`ternary/README.md`).
 
+Energy and where the time goes (Qwen3-8B, 16-bit weights; joules are the chip's component estimates, the wall
+sees about 1.7 times as much):
+- A prefill token costs 69 to 119 mJ (2048 to 32768 tokens), a decode token 2.0 J: decode energy is the bytes
+  of weights read per token.  A row of a 64-row step costs 90 mJ.
+- The linear layers are 92% of prefill time at 2048 tokens and 56% at 32768; attention's two products are the
+  rest, and no scheme can pay on them at head dimension 128.
+- The rank-48 level saves more energy than time (1.20x against 1.17x at 8192 tokens); the CPU and GPU row split
+  saves less (1.17x against 1.28x); both together use the least energy (1.31x).
+- Decode: 4-bit weights cut the energy of a token 3.0x; speculative decoding with a 0.6B draft cuts it 2.0x to
+  2.2x (16-bit target) and 1.3x to 1.7x (4-bit target); both together 4.8x (2004 to 418 mJ) and 5.4x in time.
+
 The limits of each result (inputs, sizes, what was not run) are stated in `doc/fastmm_plan.md` and in the
 READMEs of the parts.
 
@@ -63,6 +75,7 @@ READMEs of the parts.
     cd fastmm/rust && cargo test --release          # the Rust crate
     ~/.venvs/mlx-lowp/bin/python fastmm/lowp/mlx_exact.py bounds   # exactness bounds of the integer schemes
     fastmm/lowp/run_mlx_bitnet_prefill.sh           # BitNet prefill and decode timings (needs the model)
+    make -C energy && energy/build/ioenergy watch 1 # watts of CPU, GPU and memory every second
 
 ## Where this came from
 

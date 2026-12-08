@@ -5,6 +5,7 @@
 
 # builds
 fastmm/build/
+energy/build/
 target/
 __pycache__/
 *.pyc

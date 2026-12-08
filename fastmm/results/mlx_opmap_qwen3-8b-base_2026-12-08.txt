@@ -1,0 +1,502 @@
+# mlx_opmap Qwen3-8B-Base 64212ec Tue Dec  8 12:54:06 EST 2026
+# mlx_opmap micro mlx 0.32.5 Tue Dec  8 12:54:06 2026; each loop 4.0 s; component watts from IOReport
+# op | calls | ms per call | GFLOP/s | GB/s of operands and result | watts: CPU GPU DRAM AMCC DCS sum
+idle                         |     71 |    56.797 |       0.0 |     0.0 |   0.107   0.016   0.237   0.273   0.068   0.700
+gemm 2048x4096x12288 bf16    |    146 |    27.451 |    7510.0 |     6.1 |   0.629  28.345   1.768   1.879   2.021  34.643
+matvec 1x4096x12288 bf16     |   7272 |     0.550 |     183.0 |   183.0 |   1.112   7.863   5.963   4.180   3.733  22.851
+add 8192x12288 bf16          |   1420 |     2.818 |      35.7 |   214.3 |   1.061  12.785   6.734   4.215   4.379  29.174
+idle                         |     71 |    56.575 |       0.0 |     0.0 |   0.146   0.009   0.181   0.206   0.067   0.610
+# above idle (0.655 W, mean of the two idle loops):
+# gemm 2048x4096x12288 bf16: 33.99 W (CPU 0.503 GPU 28.333 DRAM 1.559 AMCC 1.640 DCS 1.954); 4.53 pJ per FLOP; 5.561 J per GB of operands and result; memory channels (DRAM+AMCC+DCS) 15% of it
+# matvec 1x4096x12288 bf16: 22.20 W (CPU 0.985 GPU 7.851 DRAM 5.754 AMCC 3.941 DCS 3.665); 121.29 pJ per FLOP; 0.121 J per GB of operands and result; memory channels (DRAM+AMCC+DCS) 60% of it
+# add 8192x12288 bf16: 28.52 W (CPU 0.934 GPU 12.772 DRAM 6.525 AMCC 3.976 DCS 4.312); 798.39 pJ per FLOP; 0.133 J per GB of operands and result; memory channels (DRAM+AMCC+DCS) 52% of it
+# MLX_OPMAP_DONE
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_opmap map ~/models/Qwen3-8B-Base mlx 0.32.5 Tue Dec  8 12:54:29 2026
+# layers 36 width 4096 mlp 12288 heads 32 kv heads 8 head dim 128 vocabulary 151936; weights mlx.core.bfloat16; prefill chunk 2048; rounds 2
+# idle watts over 4 s (not subtracted below): CPU 0.030 GPU 0.001 DRAM 0.120 AMCC 0.146 DCS 0.036 sum 0.333
+plain prefill S=2048: 4071.1 ms, 140.83 J (34.6 W) = 1.988 ms and 68.76 mJ per token; joules: CPU 1.387 GPU 113.820 DRAM 8.895 AMCC 7.846 DCS 8.880
+  mode one: instrumented/plain 1.109; classes sum to 4513.2 ms
+    class prefill S=2048 one | lin down           |    1068.95 ms |  23.7% | 72 marks
+    class prefill S=2048 one | lin gate           |    1064.95 ms |  23.6% | 72 marks
+    class prefill S=2048 one | lin up             |    1058.84 ms |  23.5% | 72 marks
+    class prefill S=2048 one | lin o              |     366.44 ms |   8.1% | 72 marks
+    class prefill S=2048 one | lin q              |     365.06 ms |   8.1% | 72 marks
+    class prefill S=2048 one | attention          |     206.93 ms |   4.6% | 72 marks
+    class prefill S=2048 one | lin k              |     109.07 ms |   2.4% | 72 marks
+    class prefill S=2048 one | lin v              |     108.12 ms |   2.4% | 72 marks
+    class prefill S=2048 one | attn elementwise   |      61.61 ms |   1.4% | 144 marks
+    class prefill S=2048 one | norm+residual      |      55.10 ms |   1.2% | 360 marks
+    class prefill S=2048 one | swiglu             |      34.30 ms |   0.8% | 72 marks
+    class prefill S=2048 one | head               |      13.78 ms |   0.3% | 1 marks
+    class prefill S=2048 one | cache eval         |       0.06 ms |   0.0% | 1 marks
+    group prefill S=2048 one | linear layers, attention (q k v o)   |     948.69 ms |  21.0%
+    group prefill S=2048 one | linear layers, MLP (gate up down)    |    3192.74 ms |  70.7%
+    group prefill S=2048 one | attention products and softmax       |     206.93 ms |   4.6%
+    group prefill S=2048 one | elementwise, norms, cache            |     151.06 ms |   3.3%
+    group prefill S=2048 one | head (final norm, output head)       |      13.78 ms |   0.3%
+  mode split: instrumented/plain 1.212; classes sum to 4935.9 ms
+    class prefill S=2048 split | lin down           |    1084.20 ms |  22.0% | 72 marks
+    class prefill S=2048 split | lin up             |    1064.03 ms |  21.6% | 72 marks
+    class prefill S=2048 split | lin gate           |    1060.82 ms |  21.5% | 72 marks
+    class prefill S=2048 split | lin q              |     371.69 ms |   7.5% | 72 marks
+    class prefill S=2048 split | lin o              |     368.10 ms |   7.5% | 72 marks
+    class prefill S=2048 split | QK^T               |     194.34 ms |   3.9% | 72 marks
+    class prefill S=2048 split | mask+softmax       |     187.93 ms |   3.8% | 72 marks
+    class prefill S=2048 split | AV                 |     182.37 ms |   3.7% | 72 marks
+    class prefill S=2048 split | lin k              |     121.61 ms |   2.5% | 72 marks
+    class prefill S=2048 split | lin v              |     114.69 ms |   2.3% | 72 marks
+    class prefill S=2048 split | attn elementwise   |      82.29 ms |   1.7% | 216 marks
+    class prefill S=2048 split | norm+residual      |      56.16 ms |   1.1% | 360 marks
+    class prefill S=2048 split | swiglu             |      33.86 ms |   0.7% | 72 marks
+    class prefill S=2048 split | head               |      13.79 ms |   0.3% | 1 marks
+    class prefill S=2048 split | cache eval         |       0.05 ms |   0.0% | 1 marks
+    group prefill S=2048 split | linear layers, attention (q k v o)   |     976.10 ms |  19.8%
+    group prefill S=2048 split | linear layers, MLP (gate up down)    |    3209.04 ms |  65.0%
+    group prefill S=2048 split | attention products and softmax       |     564.63 ms |  11.4%
+    group prefill S=2048 split | elementwise, norms, cache            |     172.36 ms |   3.5%
+    group prefill S=2048 split | head (final norm, output head)       |      13.79 ms |   0.3%
+  check prefill S=2048: one against plain, last-token logits: max |difference| 0.0000, KL 0.00e+00 nats, same top token True (plain's top two logits differ by 0.7500)
+  check prefill S=2048: split against plain, last-token logits: max |difference| 0.2500, KL 4.37e-04 nats, same top token True (plain's top two logits differ by 0.7500)
+plain prefill S=8192: 18132.2 ms, 654.97 J (36.1 W) = 2.213 ms and 79.95 mJ per token; joules: CPU 4.964 GPU 540.100 DRAM 36.477 AMCC 34.878 DCS 38.555
+  mode one: instrumented/plain 1.113; classes sum to 20180.6 ms
+    class prefill S=8192 one | lin down           |    4300.05 ms |  21.3% | 180 marks
+    class prefill S=8192 one | lin up             |    4223.45 ms |  20.9% | 180 marks
+    class prefill S=8192 one | lin gate           |    4202.38 ms |  20.8% | 180 marks
+    class prefill S=8192 one | attention          |    3079.92 ms |  15.3% | 180 marks
+    class prefill S=8192 one | lin o              |    1465.32 ms |   7.3% | 180 marks
+    class prefill S=8192 one | lin q              |    1439.17 ms |   7.1% | 180 marks
+    class prefill S=8192 one | lin v              |     440.69 ms |   2.2% | 180 marks
+    class prefill S=8192 one | lin k              |     398.54 ms |   2.0% | 180 marks
+    class prefill S=8192 one | attn elementwise   |     257.11 ms |   1.3% | 360 marks
+    class prefill S=8192 one | norm+residual      |     236.32 ms |   1.2% | 900 marks
+    class prefill S=8192 one | swiglu             |     123.62 ms |   0.6% | 180 marks
+    class prefill S=8192 one | head               |      13.82 ms |   0.1% | 1 marks
+    class prefill S=8192 one | cache eval         |       0.19 ms |   0.0% | 4 marks
+    group prefill S=8192 one | linear layers, attention (q k v o)   |    3743.71 ms |  18.6%
+    group prefill S=8192 one | linear layers, MLP (gate up down)    |   12725.88 ms |  63.1%
+    group prefill S=8192 one | attention products and softmax       |    3079.92 ms |  15.3%
+    group prefill S=8192 one | elementwise, norms, cache            |     617.24 ms |   3.1%
+    group prefill S=8192 one | head (final norm, output head)       |      13.82 ms |   0.1%
+  mode split: instrumented/plain 1.249; classes sum to 22646.6 ms
+    class prefill S=8192 split | lin down           |    4273.99 ms |  18.9% | 180 marks
+    class prefill S=8192 split | lin gate           |    4241.59 ms |  18.7% | 180 marks
+    class prefill S=8192 split | lin up             |    4203.62 ms |  18.6% | 180 marks
+    class prefill S=8192 split | mask+softmax       |    1837.03 ms |   8.1% | 180 marks
+    class prefill S=8192 split | QK^T               |    1799.99 ms |   7.9% | 180 marks
+    class prefill S=8192 split | AV                 |    1737.22 ms |   7.7% | 180 marks
+    class prefill S=8192 split | lin o              |    1451.57 ms |   6.4% | 180 marks
+    class prefill S=8192 split | lin q              |    1431.99 ms |   6.3% | 180 marks
+    class prefill S=8192 split | attn elementwise   |     427.01 ms |   1.9% | 540 marks
+    class prefill S=8192 split | lin v              |     422.85 ms |   1.9% | 180 marks
+    class prefill S=8192 split | lin k              |     417.46 ms |   1.8% | 180 marks
+    class prefill S=8192 split | norm+residual      |     257.93 ms |   1.1% | 900 marks
+    class prefill S=8192 split | swiglu             |     122.90 ms |   0.5% | 180 marks
+    class prefill S=8192 split | head               |      21.21 ms |   0.1% | 1 marks
+    class prefill S=8192 split | cache eval         |       0.22 ms |   0.0% | 4 marks
+    group prefill S=8192 split | linear layers, attention (q k v o)   |    3723.86 ms |  16.4%
+    group prefill S=8192 split | linear layers, MLP (gate up down)    |   12719.20 ms |  56.2%
+    group prefill S=8192 split | attention products and softmax       |    5374.24 ms |  23.7%
+    group prefill S=8192 split | elementwise, norms, cache            |     808.07 ms |   3.6%
+    group prefill S=8192 split | head (final norm, output head)       |      21.21 ms |   0.1%
+  check prefill S=8192: one against plain, last-token logits: max |difference| 0.0000, KL 0.00e+00 nats, same top token True (plain's top two logits differ by 3.7500)
+  check prefill S=8192: split against plain, last-token logits: max |difference| 0.2500, KL 2.70e-04 nats, same top token True (plain's top two logits differ by 3.7500)
+plain prefill S=16384: 42327.4 ms, 1516.13 J (35.8 W) = 2.583 ms and 92.54 mJ per token; joules: CPU 12.720 GPU 1259.181 DRAM 80.245 AMCC 77.434 DCS 86.553
+  mode one: instrumented/plain 1.082; classes sum to 45782.0 ms
+    class prefill S=16384 one | attention          |   12008.56 ms |  26.2% | 324 marks
+    class prefill S=16384 one | lin down           |    8437.51 ms |  18.4% | 324 marks
+    class prefill S=16384 one | lin gate           |    8343.78 ms |  18.2% | 324 marks
+    class prefill S=16384 one | lin up             |    8294.24 ms |  18.1% | 324 marks
+    class prefill S=16384 one | lin o              |    2856.26 ms |   6.2% | 324 marks
+    class prefill S=16384 one | lin q              |    2811.08 ms |   6.1% | 324 marks
+    class prefill S=16384 one | lin k              |     815.35 ms |   1.8% | 324 marks
+    class prefill S=16384 one | lin v              |     806.49 ms |   1.8% | 324 marks
+    class prefill S=16384 one | attn elementwise   |     657.70 ms |   1.4% | 648 marks
+    class prefill S=16384 one | norm+residual      |     496.03 ms |   1.1% | 1620 marks
+    class prefill S=16384 one | swiglu             |     239.99 ms |   0.5% | 324 marks
+    class prefill S=16384 one | head               |      14.55 ms |   0.0% | 1 marks
+    class prefill S=16384 one | cache eval         |       0.42 ms |   0.0% | 8 marks
+    group prefill S=16384 one | linear layers, attention (q k v o)   |    7289.19 ms |  15.9%
+    group prefill S=16384 one | linear layers, MLP (gate up down)    |   25075.54 ms |  54.8%
+    group prefill S=16384 one | attention products and softmax       |   12008.56 ms |  26.2%
+    group prefill S=16384 one | elementwise, norms, cache            |    1394.14 ms |   3.0%
+    group prefill S=16384 one | head (final norm, output head)       |      14.55 ms |   0.0%
+  mode split: instrumented/plain 1.260; classes sum to 53322.3 ms
+    class prefill S=16384 split | lin down           |    8478.72 ms |  15.9% | 324 marks
+    class prefill S=16384 split | lin gate           |    8352.74 ms |  15.7% | 324 marks
+    class prefill S=16384 split | lin up             |    8317.43 ms |  15.6% | 324 marks
+    class prefill S=16384 split | mask+softmax       |    6486.63 ms |  12.2% | 324 marks
+    class prefill S=16384 split | QK^T               |    6338.48 ms |  11.9% | 324 marks
+    class prefill S=16384 split | AV                 |    6080.38 ms |  11.4% | 324 marks
+    class prefill S=16384 split | lin q              |    2865.76 ms |   5.4% | 324 marks
+    class prefill S=16384 split | lin o              |    2847.65 ms |   5.3% | 324 marks
+    class prefill S=16384 split | attn elementwise   |    1165.45 ms |   2.2% | 972 marks
+    class prefill S=16384 split | lin k              |     797.48 ms |   1.5% | 324 marks
+    class prefill S=16384 split | lin v              |     795.43 ms |   1.5% | 324 marks
+    class prefill S=16384 split | norm+residual      |     525.24 ms |   1.0% | 1620 marks
+    class prefill S=16384 split | swiglu             |     239.42 ms |   0.4% | 324 marks
+    class prefill S=16384 split | head               |      30.98 ms |   0.1% | 1 marks
+    class prefill S=16384 split | cache eval         |       0.47 ms |   0.0% | 8 marks
+    group prefill S=16384 split | linear layers, attention (q k v o)   |    7306.32 ms |  13.7%
+    group prefill S=16384 split | linear layers, MLP (gate up down)    |   25148.89 ms |  47.2%
+    group prefill S=16384 split | attention products and softmax       |   18905.49 ms |  35.5%
+    group prefill S=16384 split | elementwise, norms, cache            |    1930.58 ms |   3.6%
+    group prefill S=16384 split | head (final norm, output head)       |      30.98 ms |   0.1%
+  check prefill S=16384: one against plain, last-token logits: max |difference| 0.0000, KL 0.00e+00 nats, same top token True (plain's top two logits differ by 3.0000)
+  check prefill S=16384: split against plain, last-token logits: max |difference| 0.3125, KL 1.88e-04 nats, same top token True (plain's top two logits differ by 3.0000)
+plain prefill S=32768: 107267.0 ms, 3888.82 J (36.3 W) = 3.274 ms and 118.68 mJ per token; joules: CPU 24.414 GPU 3281.255 DRAM 185.844 AMCC 185.304 DCS 212.008
+  mode one: instrumented/plain 1.089; classes sum to 116790.7 ms
+    class prefill S=32768 one | attention          |   48349.23 ms |  41.4% | 612 marks
+    class prefill S=32768 one | lin down           |   16938.35 ms |  14.5% | 612 marks
+    class prefill S=32768 one | lin gate           |   16766.55 ms |  14.4% | 612 marks
+    class prefill S=32768 one | lin up             |   16687.85 ms |  14.3% | 612 marks
+    class prefill S=32768 one | lin o              |    5741.56 ms |   4.9% | 612 marks
+    class prefill S=32768 one | lin q              |    5643.65 ms |   4.8% | 612 marks
+    class prefill S=32768 one | attn elementwise   |    1899.40 ms |   1.6% | 1224 marks
+    class prefill S=32768 one | lin k              |    1606.84 ms |   1.4% | 612 marks
+    class prefill S=32768 one | lin v              |    1570.87 ms |   1.3% | 612 marks
+    class prefill S=32768 one | norm+residual      |    1079.53 ms |   0.9% | 3060 marks
+    class prefill S=32768 one | swiglu             |     483.47 ms |   0.4% | 612 marks
+    class prefill S=32768 one | head               |      22.49 ms |   0.0% | 1 marks
+    class prefill S=32768 one | cache eval         |       0.88 ms |   0.0% | 16 marks
+    group prefill S=32768 one | linear layers, attention (q k v o)   |   14562.92 ms |  12.5%
+    group prefill S=32768 one | linear layers, MLP (gate up down)    |   50392.75 ms |  43.1%
+    group prefill S=32768 one | attention products and softmax       |   48349.23 ms |  41.4%
+    group prefill S=32768 one | elementwise, norms, cache            |    3463.28 ms |   3.0%
+    group prefill S=32768 one | head (final norm, output head)       |      22.49 ms |   0.0%
+  mode split: instrumented/plain 1.323; classes sum to 141913.7 ms
+    class prefill S=32768 split | mask+softmax       |   24716.49 ms |  17.4% | 612 marks
+    class prefill S=32768 split | QK^T               |   23848.33 ms |  16.8% | 612 marks
+    class prefill S=32768 split | AV                 |   22955.00 ms |  16.2% | 612 marks
+    class prefill S=32768 split | lin down           |   17013.51 ms |  12.0% | 612 marks
+    class prefill S=32768 split | lin gate           |   16883.00 ms |  11.9% | 612 marks
+    class prefill S=32768 split | lin up             |   16742.55 ms |  11.8% | 612 marks
+    class prefill S=32768 split | lin o              |    5734.20 ms |   4.0% | 612 marks
+    class prefill S=32768 split | lin q              |    5655.21 ms |   4.0% | 612 marks
+    class prefill S=32768 split | attn elementwise   |    3379.37 ms |   2.4% | 1836 marks
+    class prefill S=32768 split | lin k              |    1592.55 ms |   1.1% | 612 marks
+    class prefill S=32768 split | lin v              |    1588.59 ms |   1.1% | 612 marks
+    class prefill S=32768 split | norm+residual      |    1305.05 ms |   0.9% | 3060 marks
+    class prefill S=32768 split | swiglu             |     473.97 ms |   0.3% | 612 marks
+    class prefill S=32768 split | head               |      24.96 ms |   0.0% | 1 marks
+    class prefill S=32768 split | cache eval         |       0.95 ms |   0.0% | 16 marks
+    group prefill S=32768 split | linear layers, attention (q k v o)   |   14570.55 ms |  10.3%
+    group prefill S=32768 split | linear layers, MLP (gate up down)    |   50639.06 ms |  35.7%
+    group prefill S=32768 split | attention products and softmax       |   71519.83 ms |  50.4%
+    group prefill S=32768 split | elementwise, norms, cache            |    5159.34 ms |   3.6%
+    group prefill S=32768 split | head (final norm, output head)       |      24.96 ms |   0.0%
+  check prefill S=32768: one against plain, last-token logits: max |difference| 0.0000, KL 0.00e+00 nats, same top token True (plain's top two logits differ by 1.5000)
+  check prefill S=32768: split against plain, last-token logits: max |difference| 0.3125, KL 1.82e-03 nats, same top token True (plain's top two logits differ by 1.5000)
+plain decode after 512: 2071.0 ms, 63.62 J (30.7 W) = 64.720 ms and 1988.02 mJ per token; joules: CPU 1.638 GPU 25.229 DRAM 16.297 AMCC 10.873 DCS 9.580
+  mode one: instrumented/plain 1.887; classes sum to 3908.9 ms
+    class decode after 512 one | lin down           |     632.58 ms |  16.2% | 1152 marks
+    class decode after 512 one | lin up             |     631.16 ms |  16.1% | 1152 marks
+    class decode after 512 one | lin gate           |     627.81 ms |  16.1% | 1152 marks
+    class decode after 512 one | norm+residual      |     313.46 ms |   8.0% | 5760 marks
+    class decode after 512 one | lin q              |     311.88 ms |   8.0% | 1152 marks
+    class decode after 512 one | lin o              |     307.32 ms |   7.9% | 1152 marks
+    class decode after 512 one | attn elementwise   |     204.45 ms |   5.2% | 2304 marks
+    class decode after 512 one | lin k              |     194.29 ms |   5.0% | 1152 marks
+    class decode after 512 one | lin v              |     193.64 ms |   5.0% | 1152 marks
+    class decode after 512 one | attention          |     171.67 ms |   4.4% | 1152 marks
+    class decode after 512 one | head               |     165.49 ms |   4.2% | 32 marks
+    class decode after 512 one | swiglu             |     155.15 ms |   4.0% | 1152 marks
+    group decode after 512 one | linear layers, attention (q k v o)   |    1007.14 ms |  25.8%
+    group decode after 512 one | linear layers, MLP (gate up down)    |    1891.55 ms |  48.4%
+    group decode after 512 one | attention products and softmax       |     171.67 ms |   4.4%
+    group decode after 512 one | elementwise, norms, cache            |     673.06 ms |  17.2%
+    group decode after 512 one | head (final norm, output head)       |     165.49 ms |   4.2%
+  mode split: instrumented/plain 2.160; classes sum to 4474.4 ms
+    class decode after 512 split | lin down           |     637.11 ms |  14.2% | 1152 marks
+    class decode after 512 split | lin up             |     635.66 ms |  14.2% | 1152 marks
+    class decode after 512 split | lin gate           |     633.97 ms |  14.2% | 1152 marks
+    class decode after 512 split | attn elementwise   |     420.56 ms |   9.4% | 3456 marks
+    class decode after 512 split | lin o              |     318.18 ms |   7.1% | 1152 marks
+    class decode after 512 split | norm+residual      |     313.61 ms |   7.0% | 5760 marks
+    class decode after 512 split | lin q              |     312.96 ms |   7.0% | 1152 marks
+    class decode after 512 split | lin k              |     195.07 ms |   4.4% | 1152 marks
+    class decode after 512 split | lin v              |     194.02 ms |   4.3% | 1152 marks
+    class decode after 512 split | QK^T               |     175.67 ms |   3.9% | 1152 marks
+    class decode after 512 split | AV                 |     166.20 ms |   3.7% | 1152 marks
+    class decode after 512 split | head               |     165.99 ms |   3.7% | 32 marks
+    class decode after 512 split | swiglu             |     155.37 ms |   3.5% | 1152 marks
+    class decode after 512 split | mask+softmax       |     150.05 ms |   3.4% | 1152 marks
+    group decode after 512 split | linear layers, attention (q k v o)   |    1020.23 ms |  22.8%
+    group decode after 512 split | linear layers, MLP (gate up down)    |    1906.74 ms |  42.6%
+    group decode after 512 split | attention products and softmax       |     491.92 ms |  11.0%
+    group decode after 512 split | elementwise, norms, cache            |     889.55 ms |  19.9%
+    group decode after 512 split | head (final norm, output head)       |     165.99 ms |   3.7%
+plain rows k=4 after 512: 64.9 ms, 2.46 J (38.0 W) = 16.215 ms and 615.89 mJ per row; joules: CPU 0.043 GPU 1.320 DRAM 0.460 AMCC 0.342 DCS 0.299
+  mode one: instrumented/plain 1.963; classes sum to 127.3 ms
+    class rows k=4 after 512 one | lin down           |      19.48 ms |  15.3% | 36 marks
+    class rows k=4 after 512 one | lin up             |      19.29 ms |  15.2% | 36 marks
+    class rows k=4 after 512 one | lin gate           |      19.26 ms |  15.1% | 36 marks
+    class rows k=4 after 512 one | attn elementwise   |      10.68 ms |   8.4% | 72 marks
+    class rows k=4 after 512 one | norm+residual      |      10.36 ms |   8.1% | 180 marks
+    class rows k=4 after 512 one | lin q              |       9.98 ms |   7.8% | 36 marks
+    class rows k=4 after 512 one | lin o              |       9.66 ms |   7.6% | 36 marks
+    class rows k=4 after 512 one | attention          |       6.47 ms |   5.1% | 36 marks
+    class rows k=4 after 512 one | lin k              |       6.21 ms |   4.9% | 36 marks
+    class rows k=4 after 512 one | lin v              |       6.10 ms |   4.8% | 36 marks
+    class rows k=4 after 512 one | head               |       5.10 ms |   4.0% | 1 marks
+    class rows k=4 after 512 one | swiglu             |       4.73 ms |   3.7% | 36 marks
+    group rows k=4 after 512 one | linear layers, attention (q k v o)   |      31.96 ms |  25.1%
+    group rows k=4 after 512 one | linear layers, MLP (gate up down)    |      58.03 ms |  45.6%
+    group rows k=4 after 512 one | attention products and softmax       |       6.47 ms |   5.1%
+    group rows k=4 after 512 one | elementwise, norms, cache            |      25.78 ms |  20.2%
+    group rows k=4 after 512 one | head (final norm, output head)       |       5.10 ms |   4.0%
+  mode split: instrumented/plain 2.295; classes sum to 148.8 ms
+    class rows k=4 after 512 split | lin down           |      19.96 ms |  13.4% | 36 marks
+    class rows k=4 after 512 split | lin up             |      19.72 ms |  13.2% | 36 marks
+    class rows k=4 after 512 split | lin gate           |      19.54 ms |  13.1% | 36 marks
+    class rows k=4 after 512 split | attn elementwise   |      18.09 ms |  12.2% | 108 marks
+    class rows k=4 after 512 split | lin q              |      10.26 ms |   6.9% | 36 marks
+    class rows k=4 after 512 split | lin o              |      10.07 ms |   6.8% | 36 marks
+    class rows k=4 after 512 split | norm+residual      |      10.06 ms |   6.8% | 180 marks
+    class rows k=4 after 512 split | AV                 |       6.81 ms |   4.6% | 36 marks
+    class rows k=4 after 512 split | lin v              |       6.46 ms |   4.3% | 36 marks
+    class rows k=4 after 512 split | lin k              |       6.21 ms |   4.2% | 36 marks
+    class rows k=4 after 512 split | QK^T               |       6.17 ms |   4.1% | 36 marks
+    class rows k=4 after 512 split | mask+softmax       |       5.71 ms |   3.8% | 36 marks
+    class rows k=4 after 512 split | head               |       5.11 ms |   3.4% | 1 marks
+    class rows k=4 after 512 split | swiglu             |       4.65 ms |   3.1% | 36 marks
+    group rows k=4 after 512 split | linear layers, attention (q k v o)   |      33.00 ms |  22.2%
+    group rows k=4 after 512 split | linear layers, MLP (gate up down)    |      59.21 ms |  39.8%
+    group rows k=4 after 512 split | attention products and softmax       |      18.68 ms |  12.6%
+    group rows k=4 after 512 split | elementwise, norms, cache            |      32.80 ms |  22.0%
+    group rows k=4 after 512 split | head (final norm, output head)       |       5.11 ms |   3.4%
+plain rows k=16 after 512: 126.8 ms, 4.28 J (33.7 W) = 7.924 ms and 267.30 mJ per row; joules: CPU 0.076 GPU 2.629 DRAM 0.716 AMCC 0.418 DCS 0.438
+  mode one: instrumented/plain 1.468; classes sum to 186.1 ms
+    class rows k=16 after 512 one | lin up             |      41.66 ms |  22.4% | 36 marks
+    class rows k=16 after 512 one | lin gate           |      40.50 ms |  21.8% | 36 marks
+    class rows k=16 after 512 one | lin down           |      24.80 ms |  13.3% | 36 marks
+    class rows k=16 after 512 one | norm+residual      |      11.74 ms |   6.3% | 180 marks
+    class rows k=16 after 512 one | lin o              |      11.14 ms |   6.0% | 36 marks
+    class rows k=16 after 512 one | lin q              |      11.13 ms |   6.0% | 36 marks
+    class rows k=16 after 512 one | head               |      11.07 ms |   5.9% | 1 marks
+    class rows k=16 after 512 one | attention          |       7.76 ms |   4.2% | 36 marks
+    class rows k=16 after 512 one | attn elementwise   |       7.06 ms |   3.8% | 72 marks
+    class rows k=16 after 512 one | lin v              |       6.67 ms |   3.6% | 36 marks
+    class rows k=16 after 512 one | lin k              |       6.62 ms |   3.6% | 36 marks
+    class rows k=16 after 512 one | swiglu             |       5.98 ms |   3.2% | 36 marks
+    group rows k=16 after 512 one | linear layers, attention (q k v o)   |      35.56 ms |  19.1%
+    group rows k=16 after 512 one | linear layers, MLP (gate up down)    |     106.96 ms |  57.5%
+    group rows k=16 after 512 one | attention products and softmax       |       7.76 ms |   4.2%
+    group rows k=16 after 512 one | elementwise, norms, cache            |      24.78 ms |  13.3%
+    group rows k=16 after 512 one | head (final norm, output head)       |      11.07 ms |   5.9%
+  mode split: instrumented/plain 1.904; classes sum to 241.3 ms
+    class rows k=16 after 512 split | AV                 |      43.27 ms |  17.9% | 36 marks
+    class rows k=16 after 512 split | lin up             |      41.20 ms |  17.1% | 36 marks
+    class rows k=16 after 512 split | lin gate           |      40.20 ms |  16.7% | 36 marks
+    class rows k=16 after 512 split | lin down           |      24.69 ms |  10.2% | 36 marks
+    class rows k=16 after 512 split | attn elementwise   |      17.25 ms |   7.1% | 108 marks
+    class rows k=16 after 512 split | lin o              |      11.56 ms |   4.8% | 36 marks
+    class rows k=16 after 512 split | head               |      11.11 ms |   4.6% | 1 marks
+    class rows k=16 after 512 split | lin q              |      10.99 ms |   4.6% | 36 marks
+    class rows k=16 after 512 split | norm+residual      |      10.31 ms |   4.3% | 180 marks
+    class rows k=16 after 512 split | QK^T               |       6.66 ms |   2.8% | 36 marks
+    class rows k=16 after 512 split | lin v              |       6.37 ms |   2.6% | 36 marks
+    class rows k=16 after 512 split | lin k              |       6.36 ms |   2.6% | 36 marks
+    class rows k=16 after 512 split | mask+softmax       |       5.95 ms |   2.5% | 36 marks
+    class rows k=16 after 512 split | swiglu             |       5.41 ms |   2.2% | 36 marks
+    group rows k=16 after 512 split | linear layers, attention (q k v o)   |      35.29 ms |  14.6%
+    group rows k=16 after 512 split | linear layers, MLP (gate up down)    |     106.09 ms |  44.0%
+    group rows k=16 after 512 split | attention products and softmax       |      55.88 ms |  23.2%
+    group rows k=16 after 512 split | elementwise, norms, cache            |      32.98 ms |  13.7%
+    group rows k=16 after 512 split | head (final norm, output head)       |      11.11 ms |   4.6%
+plain rows k=64 after 512: 160.5 ms, 5.79 J (36.1 W) = 2.508 ms and 90.50 mJ per row; joules: CPU 0.064 GPU 3.969 DRAM 0.768 AMCC 0.477 DCS 0.514
+  mode one: instrumented/plain 1.400; classes sum to 224.7 ms
+    class rows k=64 after 512 one | lin up             |      42.02 ms |  18.7% | 36 marks
+    class rows k=64 after 512 one | lin down           |      41.43 ms |  18.4% | 36 marks
+    class rows k=64 after 512 one | lin gate           |      40.75 ms |  18.1% | 36 marks
+    class rows k=64 after 512 one | lin q              |      18.03 ms |   8.0% | 36 marks
+    class rows k=64 after 512 one | lin o              |      17.92 ms |   8.0% | 36 marks
+    class rows k=64 after 512 one | norm+residual      |      12.82 ms |   5.7% | 180 marks
+    class rows k=64 after 512 one | head               |      10.97 ms |   4.9% | 1 marks
+    class rows k=64 after 512 one | attention          |       9.63 ms |   4.3% | 36 marks
+    class rows k=64 after 512 one | lin k              |       8.57 ms |   3.8% | 36 marks
+    class rows k=64 after 512 one | lin v              |       8.47 ms |   3.8% | 36 marks
+    class rows k=64 after 512 one | attn elementwise   |       7.44 ms |   3.3% | 72 marks
+    class rows k=64 after 512 one | swiglu             |       6.69 ms |   3.0% | 36 marks
+    group rows k=64 after 512 one | linear layers, attention (q k v o)   |      53.00 ms |  23.6%
+    group rows k=64 after 512 one | linear layers, MLP (gate up down)    |     124.20 ms |  55.3%
+    group rows k=64 after 512 one | attention products and softmax       |       9.63 ms |   4.3%
+    group rows k=64 after 512 one | elementwise, norms, cache            |      26.94 ms |  12.0%
+    group rows k=64 after 512 one | head (final norm, output head)       |      10.97 ms |   4.9%
+  mode split: instrumented/plain 1.542; classes sum to 247.4 ms
+    class rows k=64 after 512 split | lin up             |      41.77 ms |  16.9% | 36 marks
+    class rows k=64 after 512 split | lin down           |      41.39 ms |  16.7% | 36 marks
+    class rows k=64 after 512 split | lin gate           |      40.70 ms |  16.4% | 36 marks
+    class rows k=64 after 512 split | lin o              |      18.41 ms |   7.4% | 36 marks
+    class rows k=64 after 512 split | lin q              |      18.23 ms |   7.4% | 36 marks
+    class rows k=64 after 512 split | attn elementwise   |      18.13 ms |   7.3% | 108 marks
+    class rows k=64 after 512 split | norm+residual      |      11.96 ms |   4.8% | 180 marks
+    class rows k=64 after 512 split | head               |      11.33 ms |   4.6% | 1 marks
+    class rows k=64 after 512 split | lin k              |       8.62 ms |   3.5% | 36 marks
+    class rows k=64 after 512 split | lin v              |       8.41 ms |   3.4% | 36 marks
+    class rows k=64 after 512 split | mask+softmax       |       8.04 ms |   3.2% | 36 marks
+    class rows k=64 after 512 split | QK^T               |       7.06 ms |   2.9% | 36 marks
+    class rows k=64 after 512 split | AV                 |       7.00 ms |   2.8% | 36 marks
+    class rows k=64 after 512 split | swiglu             |       6.41 ms |   2.6% | 36 marks
+    group rows k=64 after 512 split | linear layers, attention (q k v o)   |      53.67 ms |  21.7%
+    group rows k=64 after 512 split | linear layers, MLP (gate up down)    |     123.86 ms |  50.1%
+    group rows k=64 after 512 split | attention products and softmax       |      22.09 ms |   8.9%
+    group rows k=64 after 512 split | elementwise, norms, cache            |      36.50 ms |  14.8%
+    group rows k=64 after 512 split | head (final norm, output head)       |      11.33 ms |   4.6%
+plain decode after 8192: 2194.7 ms, 68.50 J (31.2 W) = 68.583 ms and 2140.72 mJ per token; joules: CPU 1.277 GPU 28.576 DRAM 16.962 AMCC 11.520 DCS 10.168
+  mode one: instrumented/plain 1.905; classes sum to 4180.7 ms
+    class decode after 8192 one | lin down           |     639.20 ms |  15.3% | 1152 marks
+    class decode after 8192 one | lin up             |     636.68 ms |  15.2% | 1152 marks
+    class decode after 8192 one | lin gate           |     632.68 ms |  15.1% | 1152 marks
+    class decode after 8192 one | attention          |     334.44 ms |   8.0% | 1152 marks
+    class decode after 8192 one | norm+residual      |     333.72 ms |   8.0% | 5760 marks
+    class decode after 8192 one | lin q              |     321.65 ms |   7.7% | 1152 marks
+    class decode after 8192 one | lin o              |     320.32 ms |   7.7% | 1152 marks
+    class decode after 8192 one | attn elementwise   |     223.83 ms |   5.4% | 2304 marks
+    class decode after 8192 one | lin k              |     205.12 ms |   4.9% | 1152 marks
+    class decode after 8192 one | lin v              |     204.31 ms |   4.9% | 1152 marks
+    class decode after 8192 one | swiglu             |     165.22 ms |   4.0% | 1152 marks
+    class decode after 8192 one | head               |     163.58 ms |   3.9% | 32 marks
+    group decode after 8192 one | linear layers, attention (q k v o)   |    1051.40 ms |  25.1%
+    group decode after 8192 one | linear layers, MLP (gate up down)    |    1908.56 ms |  45.7%
+    group decode after 8192 one | attention products and softmax       |     334.44 ms |   8.0%
+    group decode after 8192 one | elementwise, norms, cache            |     722.76 ms |  17.3%
+    group decode after 8192 one | head (final norm, output head)       |     163.58 ms |   3.9%
+  mode split: instrumented/plain 2.843; classes sum to 6239.7 ms
+    class decode after 8192 split | attn elementwise   |    1469.58 ms |  23.6% | 3456 marks
+    class decode after 8192 split | lin down           |     639.11 ms |  10.2% | 1152 marks
+    class decode after 8192 split | lin up             |     637.59 ms |  10.2% | 1152 marks
+    class decode after 8192 split | lin gate           |     634.73 ms |  10.2% | 1152 marks
+    class decode after 8192 split | QK^T               |     512.72 ms |   8.2% | 1152 marks
+    class decode after 8192 split | AV                 |     474.71 ms |   7.6% | 1152 marks
+    class decode after 8192 split | norm+residual      |     330.65 ms |   5.3% | 5760 marks
+    class decode after 8192 split | lin o              |     322.50 ms |   5.2% | 1152 marks
+    class decode after 8192 split | lin q              |     320.83 ms |   5.1% | 1152 marks
+    class decode after 8192 split | lin k              |     203.26 ms |   3.3% | 1152 marks
+    class decode after 8192 split | lin v              |     202.89 ms |   3.3% | 1152 marks
+    class decode after 8192 split | swiglu             |     165.66 ms |   2.7% | 1152 marks
+    class decode after 8192 split | head               |     164.60 ms |   2.6% | 32 marks
+    class decode after 8192 split | mask+softmax       |     160.90 ms |   2.6% | 1152 marks
+    group decode after 8192 split | linear layers, attention (q k v o)   |    1049.48 ms |  16.8%
+    group decode after 8192 split | linear layers, MLP (gate up down)    |    1911.43 ms |  30.6%
+    group decode after 8192 split | attention products and softmax       |    1148.32 ms |  18.4%
+    group decode after 8192 split | elementwise, norms, cache            |    1965.89 ms |  31.5%
+    group decode after 8192 split | head (final norm, output head)       |     164.60 ms |   2.6%
+plain rows k=4 after 8192: 78.0 ms, 3.01 J (38.6 W) = 19.503 ms and 752.78 mJ per row; joules: CPU 0.042 GPU 1.749 DRAM 0.507 AMCC 0.373 DCS 0.340
+  mode one: instrumented/plain 1.898; classes sum to 148.1 ms
+    class rows k=4 after 8192 one | lin up             |      20.04 ms |  13.5% | 36 marks
+    class rows k=4 after 8192 one | lin down           |      19.97 ms |  13.5% | 36 marks
+    class rows k=4 after 8192 one | lin gate           |      19.84 ms |  13.4% | 36 marks
+    class rows k=4 after 8192 one | attention          |      19.53 ms |  13.2% | 36 marks
+    class rows k=4 after 8192 one | attn elementwise   |      11.88 ms |   8.0% | 72 marks
+    class rows k=4 after 8192 one | norm+residual      |      11.38 ms |   7.7% | 180 marks
+    class rows k=4 after 8192 one | lin o              |      10.58 ms |   7.1% | 36 marks
+    class rows k=4 after 8192 one | lin q              |      10.38 ms |   7.0% | 36 marks
+    class rows k=4 after 8192 one | lin k              |       6.90 ms |   4.7% | 36 marks
+    class rows k=4 after 8192 one | lin v              |       6.67 ms |   4.5% | 36 marks
+    class rows k=4 after 8192 one | swiglu             |       5.97 ms |   4.0% | 36 marks
+    class rows k=4 after 8192 one | head               |       4.93 ms |   3.3% | 1 marks
+    group rows k=4 after 8192 one | linear layers, attention (q k v o)   |      34.54 ms |  23.3%
+    group rows k=4 after 8192 one | linear layers, MLP (gate up down)    |      59.86 ms |  40.4%
+    group rows k=4 after 8192 one | attention products and softmax       |      19.53 ms |  13.2%
+    group rows k=4 after 8192 one | elementwise, norms, cache            |      29.22 ms |  19.7%
+    group rows k=4 after 8192 one | head (final norm, output head)       |       4.93 ms |   3.3%
+  mode split: instrumented/plain 3.104; classes sum to 242.1 ms
+    class rows k=4 after 8192 split | attn elementwise   |      52.01 ms |  21.5% | 108 marks
+    class rows k=4 after 8192 split | AV                 |      39.16 ms |  16.2% | 36 marks
+    class rows k=4 after 8192 split | QK^T               |      27.69 ms |  11.4% | 36 marks
+    class rows k=4 after 8192 split | lin down           |      19.98 ms |   8.3% | 36 marks
+    class rows k=4 after 8192 split | lin up             |      19.87 ms |   8.2% | 36 marks
+    class rows k=4 after 8192 split | lin gate           |      19.51 ms |   8.1% | 36 marks
+    class rows k=4 after 8192 split | norm+residual      |      10.73 ms |   4.4% | 180 marks
+    class rows k=4 after 8192 split | lin o              |      10.33 ms |   4.3% | 36 marks
+    class rows k=4 after 8192 split | lin q              |      10.17 ms |   4.2% | 36 marks
+    class rows k=4 after 8192 split | mask+softmax       |       9.08 ms |   3.7% | 36 marks
+    class rows k=4 after 8192 split | lin k              |       6.62 ms |   2.7% | 36 marks
+    class rows k=4 after 8192 split | lin v              |       6.55 ms |   2.7% | 36 marks
+    class rows k=4 after 8192 split | swiglu             |       5.43 ms |   2.2% | 36 marks
+    class rows k=4 after 8192 split | head               |       5.00 ms |   2.1% | 1 marks
+    group rows k=4 after 8192 split | linear layers, attention (q k v o)   |      33.67 ms |  13.9%
+    group rows k=4 after 8192 split | linear layers, MLP (gate up down)    |      59.36 ms |  24.5%
+    group rows k=4 after 8192 split | attention products and softmax       |      75.93 ms |  31.4%
+    group rows k=4 after 8192 split | elementwise, norms, cache            |      68.17 ms |  28.2%
+    group rows k=4 after 8192 split | head (final norm, output head)       |       5.00 ms |   2.1%
+plain rows k=16 after 8192: 162.2 ms, 5.12 J (31.6 W) = 10.137 ms and 319.84 mJ per row; joules: CPU 0.069 GPU 3.341 DRAM 0.762 AMCC 0.448 DCS 0.497
+  mode one: instrumented/plain 1.447; classes sum to 234.7 ms
+    class rows k=16 after 8192 one | attention          |      48.39 ms |  20.6% | 36 marks
+    class rows k=16 after 8192 one | lin up             |      42.67 ms |  18.2% | 36 marks
+    class rows k=16 after 8192 one | lin gate           |      41.08 ms |  17.5% | 36 marks
+    class rows k=16 after 8192 one | lin down           |      26.17 ms |  11.1% | 36 marks
+    class rows k=16 after 8192 one | norm+residual      |      12.77 ms |   5.4% | 180 marks
+    class rows k=16 after 8192 one | lin o              |      11.78 ms |   5.0% | 36 marks
+    class rows k=16 after 8192 one | lin q              |      11.43 ms |   4.9% | 36 marks
+    class rows k=16 after 8192 one | head               |      10.88 ms |   4.6% | 1 marks
+    class rows k=16 after 8192 one | attn elementwise   |       8.88 ms |   3.8% | 72 marks
+    class rows k=16 after 8192 one | lin k              |       7.23 ms |   3.1% | 36 marks
+    class rows k=16 after 8192 one | lin v              |       7.05 ms |   3.0% | 36 marks
+    class rows k=16 after 8192 one | swiglu             |       6.34 ms |   2.7% | 36 marks
+    group rows k=16 after 8192 one | linear layers, attention (q k v o)   |      37.48 ms |  16.0%
+    group rows k=16 after 8192 one | linear layers, MLP (gate up down)    |     109.92 ms |  46.8%
+    group rows k=16 after 8192 one | attention products and softmax       |      48.39 ms |  20.6%
+    group rows k=16 after 8192 one | elementwise, norms, cache            |      27.99 ms |  11.9%
+    group rows k=16 after 8192 one | head (final norm, output head)       |      10.88 ms |   4.6%
+  mode split: instrumented/plain 1.909; classes sum to 309.5 ms
+    class rows k=16 after 8192 split | attn elementwise   |      52.13 ms |  16.8% | 108 marks
+    class rows k=16 after 8192 split | lin up             |      42.73 ms |  13.8% | 36 marks
+    class rows k=16 after 8192 split | lin gate           |      41.31 ms |  13.3% | 36 marks
+    class rows k=16 after 8192 split | AV                 |      39.47 ms |  12.8% | 36 marks
+    class rows k=16 after 8192 split | QK^T               |      30.56 ms |   9.9% | 36 marks
+    class rows k=16 after 8192 split | lin down           |      26.02 ms |   8.4% | 36 marks
+    class rows k=16 after 8192 split | norm+residual      |      11.76 ms |   3.8% | 180 marks
+    class rows k=16 after 8192 split | lin o              |      11.59 ms |   3.7% | 36 marks
+    class rows k=16 after 8192 split | lin q              |      11.41 ms |   3.7% | 36 marks
+    class rows k=16 after 8192 split | mask+softmax       |      11.18 ms |   3.6% | 36 marks
+    class rows k=16 after 8192 split | head               |      10.99 ms |   3.6% | 1 marks
+    class rows k=16 after 8192 split | lin k              |       7.06 ms |   2.3% | 36 marks
+    class rows k=16 after 8192 split | lin v              |       6.95 ms |   2.2% | 36 marks
+    class rows k=16 after 8192 split | swiglu             |       6.38 ms |   2.1% | 36 marks
+    group rows k=16 after 8192 split | linear layers, attention (q k v o)   |      37.01 ms |  12.0%
+    group rows k=16 after 8192 split | linear layers, MLP (gate up down)    |     110.06 ms |  35.6%
+    group rows k=16 after 8192 split | attention products and softmax       |      81.22 ms |  26.2%
+    group rows k=16 after 8192 split | elementwise, norms, cache            |      70.26 ms |  22.7%
+    group rows k=16 after 8192 split | head (final norm, output head)       |      10.99 ms |   3.6%
+plain rows k=64 after 8192: 220.6 ms, 7.22 J (32.7 W) = 3.448 ms and 112.79 mJ per row; joules: CPU 0.053 GPU 5.172 DRAM 0.843 AMCC 0.542 DCS 0.608
+  mode one: instrumented/plain 1.344; classes sum to 296.4 ms
+    class rows k=64 after 8192 one | attention          |      73.59 ms |  24.8% | 36 marks
+    class rows k=64 after 8192 one | lin down           |      42.64 ms |  14.4% | 36 marks
+    class rows k=64 after 8192 one | lin up             |      42.33 ms |  14.3% | 36 marks
+    class rows k=64 after 8192 one | lin gate           |      41.88 ms |  14.1% | 36 marks
+    class rows k=64 after 8192 one | lin q              |      18.61 ms |   6.3% | 36 marks
+    class rows k=64 after 8192 one | lin o              |      18.25 ms |   6.2% | 36 marks
+    class rows k=64 after 8192 one | norm+residual      |      13.74 ms |   4.6% | 180 marks
+    class rows k=64 after 8192 one | head               |      10.97 ms |   3.7% | 1 marks
+    class rows k=64 after 8192 one | lin k              |       9.37 ms |   3.2% | 36 marks
+    class rows k=64 after 8192 one | attn elementwise   |       9.21 ms |   3.1% | 72 marks
+    class rows k=64 after 8192 one | lin v              |       8.91 ms |   3.0% | 36 marks
+    class rows k=64 after 8192 one | swiglu             |       6.91 ms |   2.3% | 36 marks
+    group rows k=64 after 8192 one | linear layers, attention (q k v o)   |      55.14 ms |  18.6%
+    group rows k=64 after 8192 one | linear layers, MLP (gate up down)    |     126.86 ms |  42.8%
+    group rows k=64 after 8192 one | attention products and softmax       |      73.59 ms |  24.8%
+    group rows k=64 after 8192 one | elementwise, norms, cache            |      29.86 ms |  10.1%
+    group rows k=64 after 8192 one | head (final norm, output head)       |      10.97 ms |   3.7%
+  mode split: instrumented/plain 1.668; classes sum to 368.0 ms
+    class rows k=64 after 8192 split | attn elementwise   |      55.56 ms |  15.1% | 108 marks
+    class rows k=64 after 8192 split | lin up             |      42.56 ms |  11.6% | 36 marks
+    class rows k=64 after 8192 split | lin down           |      42.22 ms |  11.5% | 36 marks
+    class rows k=64 after 8192 split | lin gate           |      41.77 ms |  11.4% | 36 marks
+    class rows k=64 after 8192 split | AV                 |      39.58 ms |  10.8% | 36 marks
+    class rows k=64 after 8192 split | QK^T               |      31.76 ms |   8.6% | 36 marks
+    class rows k=64 after 8192 split | mask+softmax       |      28.47 ms |   7.7% | 36 marks
+    class rows k=64 after 8192 split | lin q              |      18.43 ms |   5.0% | 36 marks
+    class rows k=64 after 8192 split | lin o              |      18.42 ms |   5.0% | 36 marks
+    class rows k=64 after 8192 split | norm+residual      |      12.73 ms |   3.5% | 180 marks
+    class rows k=64 after 8192 split | head               |      11.44 ms |   3.1% | 1 marks
+    class rows k=64 after 8192 split | lin k              |       9.25 ms |   2.5% | 36 marks
+    class rows k=64 after 8192 split | lin v              |       8.99 ms |   2.4% | 36 marks
+    class rows k=64 after 8192 split | swiglu             |       6.78 ms |   1.8% | 36 marks
+    group rows k=64 after 8192 split | linear layers, attention (q k v o)   |      55.08 ms |  15.0%
+    group rows k=64 after 8192 split | linear layers, MLP (gate up down)    |     126.55 ms |  34.4%
+    group rows k=64 after 8192 split | attention products and softmax       |      99.81 ms |  27.1%
+    group rows k=64 after 8192 split | elementwise, norms, cache            |      75.07 ms |  20.4%
+    group rows k=64 after 8192 split | head (final norm, output head)       |      11.44 ms |   3.1%
+# MLX_OPMAP_DONE
