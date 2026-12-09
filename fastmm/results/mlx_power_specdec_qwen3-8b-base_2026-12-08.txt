@@ -1,0 +1,8 @@
+# measured power, speculative decoding, target Qwen3-8B-Base, draft Qwen3-0.6B-Base-4bit fda821c (uncommitted) Tue Dec  8 20:18:35 EST 2026
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+# mlx_specdec power ~/models/Qwen3-8B-Base draft ~/models/Qwen3-0.6B-Base-4bit mlx 0.32.5 Tue Dec  8 20:18:39 2026 context 2048 prompts 8 gen 200 ks [4] taus [0.5] kmax 14 minutes 3
+# power arm k system_W component_W ms_per_token system_mJ_per_token component_mJ_per_token generations W_of_each_minute | CPU_W GPU_W DRAM_W AMCC_W DCS_W
+power base 0 42.23 30.23 64.25 2713.6 1942.3 14 42.37,42.18,42.15 | 0.47 12.11 7.83 5.20 4.63
+power gpu 4 62.24 39.71 25.62 1594.4 1017.3 35 63.07,62.04,61.59 | 0.83 23.29 6.40 4.87 4.33
+power tau0.5 0.5 54.81 35.82 25.51 1398.2 913.8 36 54.35,55.17,54.91 | 0.70 19.32 6.69 4.84 4.28
+# SPECDEC_DONE

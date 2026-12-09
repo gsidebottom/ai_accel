@@ -1,0 +1,31 @@
+# The component estimate against the measured power, on an earlier form of the one-row kernel (2026-12-08, 18:54).
+# This run is kept because the two energy sources disagree in it; the kernel form is no longer in mlx_ternrow.py.
+# Arms sgn4, sgn4+f, sgn4+ff here: the same terms and order as the final sgn4 (logits equal to mlx-lm's), but
+# with float4 sums, float4 selects, one 4-byte load through a cast pointer per step, and the kernel's source
+# text rebuilt in Python in every call (about 3 us of CPU a call).
+# Component estimate: 245 -> 168 mJ per token in the decode lines (1.46x), 258 -> 161 over the minutes (1.60x),
+# GPU 13.8 -> 5.2 W.  Measured over the same minutes: 38.8 -> 38.0 W, 390 -> 345 mJ per token (1.13x).  The record of the final kernel is mlx_ternrow_2026-12-08.txt.
+# mlx_ternrow decode --rounds 5 mlx 0.32.5 Tue Dec  8 18:54:54 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# decode context arm ms_per_token_least ms_per_token_largest tokens_per_s over_first_arm max|dlogit| top1_agreement bits (logits of the timed steps against the first arm)
+# decodeJ context arm mJ_per_token watts CPU_mJ GPU_mJ DRAM_mJ AMCC_mJ DCS_mJ
+decode 512 mlx-lm 9.99 10.23 100.1 1.000 0.0000 1.0000 equal
+decodeJ 512 mlx-lm 245.4 24.57 16.3 125.0 43.0 30.6 30.6
+decode 512 sgn4 9.40 9.52 106.4 1.062 0.0000 1.0000 equal
+decodeJ 512 sgn4 171.4 18.23 23.3 47.6 42.1 30.3 28.1
+decode 512 sgn4+f 9.24 9.30 108.3 1.081 0.0000 1.0000 equal
+decodeJ 512 sgn4+f 169.1 18.31 19.1 50.3 41.9 30.1 27.9
+decode 512 sgn4+ff 9.03 9.09 110.8 1.106 0.0000 1.0000 equal
+decodeJ 512 sgn4+ff 168.1 18.62 17.5 51.8 41.6 29.7 27.5
+# MLX_TERNROW_DONE
+# mlx_ternrow power --arms mlx-lm,sgn4+ff --minutes 3 mlx 0.32.5 Tue Dec  8 18:55:33 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# power arm minute seconds tokens_per_s system_W components_W system_mJ_per_token components_mJ_per_token CPU_W GPU_W DRAM_W AMCC_W DCS_W   (the first publication of an arm starts its first minute)
+power mlx-lm 1 59.7 99.7 38.27 25.38 383.9 254.7 1.32 13.49 4.30 3.17 3.12
+power mlx-lm 2 60.5 99.5 39.04 25.90 392.3 260.2 1.31 13.90 4.40 3.16 3.14
+power mlx-lm 3 59.8 99.6 39.22 25.88 393.7 259.8 1.35 13.82 4.40 3.17 3.14
+power sgn4+ff 1 59.7 110.4 37.98 17.81 344.0 161.3 1.69 5.21 4.58 3.28 3.04
+power sgn4+ff 2 60.4 110.2 37.68 17.63 342.0 160.0 1.61 5.13 4.57 3.28 3.04
+power sgn4+ff 3 59.9 110.0 38.30 17.81 348.3 162.0 1.57 5.17 4.59 3.39 3.10
+# MLX_TERNROW_DONE
+# EXIT 0

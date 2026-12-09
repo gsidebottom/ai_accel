@@ -423,7 +423,9 @@ def wikitext_ids(tok, parquet):
     return tok.encode("\n\n".join(pq.read_table(parquet).column("text").to_pylist()))
 
 
-def ttft(model_dir, parquet, arms, lens, rounds, reps_tune, tune_rounds=2):
+def ttft(model_dir, parquet, arms, lens, rounds, reps_tune, tune_rounds=2, minutes=0):
+    """minutes > 0 (command power): per length and arm, prefills back to back for that many published minutes of
+    the measured system power (energy/ioenergy.py minutes) in place of the timed rounds"""
     from mlx_lm.generate import generate_step
     model, tok = load_model(model_dir)
     ids = wikitext_ids(tok, parquet)
@@ -451,6 +453,28 @@ def ttft(model_dir, parquet, arms, lens, rounds, reps_tune, tune_rounds=2):
     default_limit = mx.set_memory_limit(1 << 62)
     mx.set_memory_limit(default_limit)
     assert not any("@" in a for a in arms) or arms[0] == "C", "@ limits need C first"
+    if minutes:
+        from ioenergy import minutes as run_minutes
+        print("# power S arm system_W component_W s_per_prefill ms_per_token system_mJ_per_token "
+              "component_mJ_per_token prefills W_of_each_minute | " + " ".join(f"{c}_W" for c in Meter.SHORT))
+        for S in lens:
+            prompt = mx.array(ids[off:off + S + 1])
+            for arm in arms:
+                set_arm(arm)
+
+                def work():
+                    mx.clear_cache()
+                    next(generate_step(prompt, wrapped, max_tokens=1, prefill_step_size=steps[S]))
+                    mx.synchronize()
+                work()
+                sw, per, cw, calls = run_minutes(meter, work, minutes)
+                s = sum(calls) / len(calls)
+                print(f"power {S} {arm} {sw:.2f} {cw.sum():.2f} {s:.3f} {s / S * 1e3:.3f} {sw * s / S * 1e3:.1f} "
+                      f"{cw.sum() * s / S * 1e3:.1f} {len(calls)} " + ",".join(f"{w:.2f}" for w in per) + " | "
+                      + " ".join(f"{x:.2f}" for x in cw), flush=True)
+        set_arm("C")
+        print("# MLXPREFILL_DONE", flush=True)
+        return
     for rd in range(rounds + 1):    # round 0 warms up (kernels, clocks) and is not kept
         for S in lens:
             # S + 1 tokens: generate_step prefills all but the last in steps, so the step is S rows
@@ -587,7 +611,8 @@ def gencheck(model_dir, parquet, arms, lens, nprompts, ngen, reps_tune):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["gate", "tune", "ttft", "ppl", "gencheck"])
+    ap.add_argument("cmd", choices=["gate", "tune", "ttft", "power", "ppl", "gencheck"])
+    ap.add_argument("--minutes", type=int, default=3)
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--arms", default="C,W+peel,W/W+peel,SWd/SWd+peel,D48+peel,D48/SWd+peel")
     ap.add_argument("--plans", default="W+peel,W/W+peel,SWd/SWd+peel,D48+peel,D48/SWd+peel")
@@ -612,9 +637,9 @@ def main():
         print("# tune arm M K N mlx_ms fused_ms speedup used mgxng extra_peak_MB plan cpu_rows")
         tune(a.plans.split(","), [int(m) for m in a.ms.split(",")], kns, a.reps, a.tune_rounds,
              lambda s: print(s, flush=True))
-    elif a.cmd == "ttft":
+    elif a.cmd in ("ttft", "power"):
         ttft(a.paths[0], a.paths[1], a.arms.split(","), [int(s) for s in a.lens.split(",")], a.rounds, a.reps,
-             a.tune_rounds)
+             a.tune_rounds, a.minutes if a.cmd == "power" else 0)
     elif a.cmd == "gencheck":
         gencheck(a.paths[0], a.paths[1], a.arms.split(","), [int(s) for s in a.lens.split(",")], a.prompts, a.gen,
                  a.reps)

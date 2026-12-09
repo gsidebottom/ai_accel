@@ -12,6 +12,10 @@ output (up to near-ties between a pass of one row and a pass of several).
                              time; per step, how far the token it chose lies below the one-row pass's best
                              token (FP32 log-probabilities of the model's BF16 logits; 0 = same token or tie)
 
+  power MODEL DRAFT PARQUET  the arms of gen, each repeated over the prompts for --minutes published minutes of
+                             the measured system power (energy/ioenergy.py minutes); the time per token is
+                             of whole cycles of the prompts
+
 Run with the mlx-lowp venv; --timeout stops the process (SIGALRM) after that many seconds."""
 import argparse
 import os
@@ -28,7 +32,7 @@ from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "energy"))
 try:                                # component joules of every timed generation (energy/ioenergy.c), if built
-    from ioenergy import Meter
+    from ioenergy import Meter, minutes
     METER = Meter()
 except (ImportError, OSError):
     METER = None
@@ -235,6 +239,48 @@ def gen(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, devs, taus=(), kma
     print("# SPECDEC_DONE", flush=True)
 
 
+def power(model_dir, draft_dir, parquet, L, nprompts, ngen, ks, taus, kmax, nmin):
+    model, tok = load(model_dir)
+    draft, _ = load(draft_dir)
+    ids = wikitext_ids(tok, parquet)
+    print(f"# mlx_specdec power {model_dir} draft {draft_dir} mlx {mx.__version__} {time.ctime()} "
+          f"context {L} prompts {nprompts} gen {ngen} ks {ks} taus {list(taus)} kmax {kmax} minutes {nmin}")
+    print("# power arm k system_W component_W ms_per_token system_mJ_per_token component_mJ_per_token generations "
+          "W_of_each_minute | " + " ".join(f"{c}_W" for c in Meter.SHORT), flush=True)
+    stride = max(1, (len(ids) - 1000 - L - 1) // max(1, nprompts))
+    P = []
+    for pi in range(nprompts):
+        prompt = ids[1000 + pi * stride:1000 + pi * stride + L]
+        mcache, dcache = make_prompt_cache(model), make_prompt_cache(draft)
+        prefill(model, mcache, prompt[:-1])
+        prefill(draft, dcache, prompt[:-1])
+        P.append((mcache, dcache, mx.array(prompt[-1:])))
+    for arm, k in [("base", 0)] + [("gpu", k) for k in ks] + [(f"tau{tau:g}", tau) for tau in taus]:
+        st = [0]
+
+        def work():
+            mcache, dcache, last = P[st[0] % nprompts]
+            st[0] += 1
+            if arm == "base":
+                it = generate_step(last, model, max_tokens=ngen, prompt_cache=mcache)
+            elif arm == "gpu":
+                it = speculative_generate_step(last, model, draft, num_draft_tokens=k, max_tokens=ngen,
+                                               prompt_cache=mcache + dcache)
+            else:
+                it = spec_adaptive(last, model, draft, mcache, dcache, kmax, k, ngen)
+            assert sum(1 for _ in it) == ngen
+            mx.synchronize()
+            rewind(mcache, L - 1)
+            rewind(dcache, L - 1)
+        work()
+        sw, per, cw, calls = minutes(METER, work, nmin)
+        full = calls[:len(calls) // nprompts * nprompts] or calls
+        s = sum(full) / len(full) / ngen
+        print(f"power {arm} {k:g} {sw:.2f} {cw.sum():.2f} {s * 1e3:.2f} {sw * s * 1e3:.1f} {cw.sum() * s * 1e3:.1f} "
+              f"{len(calls)} " + ",".join(f"{w:.2f}" for w in per) + " | " + " ".join(f"{x:.2f}" for x in cw), flush=True)
+    print("# SPECDEC_DONE", flush=True)
+
+
 def margin(model_dir, draft_dir, parquet, L, nprompts, ngen, ks):
     import mlx.nn as nn
     model, tok = load(model_dir)
@@ -281,7 +327,8 @@ def margin(model_dir, draft_dir, parquet, L, nprompts, ngen, ks):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["rows", "gen", "margin"])
+    ap.add_argument("cmd", choices=["rows", "gen", "power", "margin"])
+    ap.add_argument("--minutes", type=int, default=3)
     ap.add_argument("model")
     ap.add_argument("draft")
     ap.add_argument("parquet")
@@ -301,6 +348,9 @@ def main():
     signal.alarm(a.timeout)
     if a.cmd == "rows":
         rows(a.model, a.draft, a.parquet, a.len, [int(v) for v in a.ns.split(",")], a.reps)
+    elif a.cmd == "power":
+        power(a.model, a.draft, a.parquet, a.len, a.prompts, a.gen, [int(v) for v in a.ks.split(",") if v],
+              [float(v) for v in a.taus.split(",") if v], a.kmax, a.minutes)
     elif a.cmd == "margin":
         margin(a.model, a.draft, a.parquet, a.len, a.prompts, a.gen, [int(v) for v in a.ks.split(",")])
     else:

@@ -44,16 +44,26 @@ Ternary models (BitNet b1.58 2B):
 - Lookup tables cut the additions of a ternary product 3.6x; trained weights share no more structure than
   shuffled ones (`ternary/README.md`).
 
-Energy and where the time goes (Qwen3-8B, 16-bit weights; joules are the chip's component estimates, the wall
-sees about 1.7 times as much):
-- A prefill token costs 69 to 119 mJ (2048 to 32768 tokens), a decode token 2.0 J: decode energy is the bytes
-  of weights read per token.  A row of a 64-row step costs 90 mJ.
+Energy and where the time goes (Qwen3-8B, 16-bit weights.  "Measured" is the DC power into the machine over
+whole minutes; "estimate" is the chip's per-component estimate, of which the machine draws 1.4 to 2.0 times as
+much, depending on the load.  Energy gains are measured ones):
+- Estimates: a prefill token costs 69 to 119 mJ (2048 to 32768 tokens), a decode token 2.0 J: decode energy is
+  the bytes of weights read per token.  A row of a 64-row step costs 90 mJ.  Measured: a prefill token 129 mJ
+  at 2048 tokens and 145 mJ at 8192, a decode token 2.7 J.
 - The linear layers are 92% of prefill time at 2048 tokens and 56% at 32768; attention's two products are the
   rest, and no scheme can pay on them at head dimension 128.
-- The rank-48 level saves more energy than time (1.20x against 1.17x at 8192 tokens); the CPU and GPU row split
-  saves less (1.17x against 1.28x); both together use the least energy (1.31x).
-- Decode: 4-bit weights cut the energy of a token 3.0x; speculative decoding with a 0.6B draft cuts it 2.0x to
-  2.2x (16-bit target) and 1.3x to 1.7x (4-bit target); both together 4.8x (2004 to 418 mJ) and 5.4x in time.
+- The rank-48 level saves more energy than time (1.22x against 1.17x at 8192 tokens); the CPU and GPU row split
+  saves less (1.17x against 1.24x); both together cut the energy 1.21x and the time 1.27x.  The level alone
+  uses the least energy.
+- Decode: 4-bit weights cut the energy of a token 2.3x (3.1x in time); speculative decoding with a 0.6B draft
+  cuts it 1.7x to 1.9x (16-bit target, 2.5x in time) and 1.1x to 1.6x (4-bit target, 1.3x to 1.7x in time);
+  both together 3.5x to 3.7x (2.7 J to 0.73-0.77 J) and 5.2x to 5.3x in time.
+- The component estimates overstate these gains (4.8x for the last one): a watt they assign to memory traffic
+  is about one watt at the machine, a GPU watt two, a CPU watt three.
+- BitNet decode: a one-line change to mlx-lm's ternary kernel (a select in place of a multiply, the same bits
+  out) makes a generation step 1.22x faster (10.1 to 8.3 ms per token) with 1.08x less measured energy per
+  token; the same change makes mlx-lm's kernel 1.7x faster at 64 rows and more.  The output head, 0.66 GB
+  of 16-bit embeddings read per token, is 2.7 ms of the step.
 
 The limits of each result (inputs, sizes, what was not run) are stated in `doc/fastmm_plan.md` and in the
 READMEs of the parts.
@@ -75,6 +85,8 @@ READMEs of the parts.
     cd fastmm/rust && cargo test --release          # the Rust crate
     ~/.venvs/mlx-lowp/bin/python fastmm/lowp/mlx_exact.py bounds   # exactness bounds of the integer schemes
     fastmm/lowp/run_mlx_bitnet_prefill.sh           # BitNet prefill and decode timings (needs the model)
+    fastmm/lowp/run_mlx_ternrow.sh                  # one-row ternary kernels, measured power (14 minutes)
+    fastmm/lowp/run_power.sh                        # measured power of the prefill and decode arms (75 minutes)
     make -C energy && energy/build/ioenergy watch 1 # watts of CPU, GPU and memory every second
 
 ## Where this came from

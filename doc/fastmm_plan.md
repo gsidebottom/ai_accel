@@ -2047,6 +2047,8 @@ are ai_accel commits.
   residuals under 0.8 W; during the 13 minutes of the profile run below (system - 3.17) / components stayed in
   1.63-1.73.  Known value: Apple lists 5 W idle at the wall for this model; the telemetry gives 4.6 W + 0.5 W of
   supply loss.  So: the JOULES BELOW ARE COMPONENT ESTIMATES; the wall sees about 1.7 times as much plus 3 W.
+  (That line holds for the three loads of the check only: over the loads measured later the same day the
+  measured power is 1.40 to 2.00 times the estimates.  See MEASURED SYSTEM ENERGY OF THE EARLIER ARMS below.)
   A read costs 3 ms, so energy is read around whole runs, not per operation.
 - POWER OF ONE OPERATION (lowp/mlx_opmap.py micro, in results/mlx_opmap_qwen3-8b-base_2026-12-08.txt; M4 Pro
   GPU, MLX 0.32.5, BF16, above idle):
@@ -2087,7 +2089,9 @@ are ai_accel commits.
     in all, 616 mJ per row; 16 rows 126.8 ms, 267 mJ; 64 rows 160.5 ms, 90 mJ; (2048 rows: 69 mJ).  After 8192
     tokens: 753 / 320 / 113 mJ per row at 4 / 16 / 64.  Every method that turns one-row steps into many-row
     steps (speculative decoding, batched serving, parallel generation as in Next-Concept Modeling) divides the
-    energy of a row by up to 22-29; that is a larger factor than any scheme gives.
+    energy of a row by up to 22-29; that is a larger factor than any scheme gives.  (Component estimates, not
+    re-measured.  The measured power is 1.40 times the estimates on one-row decode and 1.8 times on product
+    loads, so the measured factor is expected to be about 1.3 times smaller.)
 - ENERGY OF THE EXISTING PREFILL ARMS (mlx_prefill.py ttft now prints a ttftJ line per timed prefill;
   results/mlx_prefill_energy_qwen3-8b-base_2026-12-08.txt, medians of 3 rounds, first token equal in all arms):
     arm             2048 tokens: ms      J      time    energy      8192 tokens: ms      J      time    energy
@@ -2098,6 +2102,8 @@ are ai_accel commits.
   The rank-48 level saves more energy than time (its passes draw less than the products they replace).  The CPU
   and GPU row split saves less energy than time (the CPU adds 4.4-5.3 W) but still saves 14-16%.  Both
   together are the least energy at both lengths, and at 2048 tokens the least-energy arm is not the fastest one.
+  (Component estimates.  The measured system power confirms the first two sentences and not the third: see
+  MEASURED SYSTEM ENERGY OF THE EARLIER ARMS below.)
 - NEXT-CONCEPT MODELING (arXiv:2610.14162, read through a summary of its tables; not run): 12 blocks of width 768,
   8 to 32 passes that each recompute all positions of a level, no KV cache.  Every pass is a many-row step, so it
   is in the cheap-row regime above, but width 768 is below the size where a rank-48 level pays here.
@@ -2123,6 +2129,7 @@ are ai_accel commits.
   half the bytes per weight, so BitNet's decode is not bound by memory traffic.  Reading its 0.49 GB at the
   matrix-vector's 183 GB/s would take under 3 ms against the 10 ms measured.  A one-row ternary kernel is
   unexamined; the earlier row sweep fits mlx-lm's kernel as about 5.5 ms fixed + 3.9 ms per row.
+  (Examined in ONE-ROW TERNARY KERNEL below: the 3 ms bound left out the output head and the cost of a call.)
   The 4-bit prefill is slower than BF16's (2.12 against 1.99 ms per token at 2048, 75 against 69 mJ), and its
   profile is the same (linear layers 92.8% at 2048 tokens, 82.7% at 8192).
   More rows per target pass, speculative decoding with the Qwen3-0.6B 4-bit draft (context 2048, 8 prompts,
@@ -2140,7 +2147,112 @@ are ai_accel commits.
   saves 8-23% of the energy of fixed k = 4 at equal or better time (fewer rejected rows).  From BF16 one row at
   a time to 4-bit with the adaptive draft: 65.3 -> 12.2 ms and 2004 -> 418 mJ per token, 5.4x and 4.8x.  As
   measured on 2026-12-07, a speculative output leaves the no-draft output at near-ties (here in 6 to 8 of the
-  8 prompts somewhere in 200 tokens).
-- Open: a one-row ternary kernel (the lead above); a profile of a model whose every step has many rows (a
-  diffusion or Next-Concept model); the measured system energy of an arm over minutes; the accuracy cost of
-  4-bit weights beside its energy gain; the composed-pass search.
+  8 prompts somewhere in 200 tokens).  (The energies of this bullet are component estimates.  Measured: 4-bit
+  weights 2.3x, speculative decoding 1.7-1.9x and 1.3-1.6x, both together 3.7x: see MEASURED SYSTEM ENERGY OF
+  THE EARLIER ARMS below.)
+- ONE-ROW TERNARY KERNEL (Greg: do it; lowp/mlx_ternrow.py, run_mlx_ternrow.sh,
+  results/mlx_ternrow_2026-12-08.txt; BitNet b1.58 2B, context 512, random token ids).
+  Where mlx-lm's step goes (command split: the ternary layers replaced by a copy of their input, the head left
+  out, both), of 10.07 ms per token:
+    the 210 ternary matrices                       5.39 ms
+    the output head                                2.71 ms   (the tied embeddings, 128256 x 2560 in BF16: 0.66 GB
+                                                              read per token, at 242 GB/s)
+    the rest (norms, attention, cache, residuals)  1.94 ms
+  So the bound in the lead above was wrong: the head alone reads more bytes per token than all the ternary
+  matrices (0.66 against 0.52 GB), and a kernel call costs time that does not depend on the matrix.
+  One call of a kernel (30 layers' weights in one graph; a call that reads one packed row: 7.4 us):
+    matrix                 mlx-lm     sgn4     gain    sgn4, packed bytes
+    q, o     2560 x 2560   21.0 us   15.5 us   1.35x    106 GB/s
+    k, v      640 x 2560   11.3 us   10.3 us   1.10x     40 GB/s
+    gate, up 6912 x 2560   40.6 us   26.9 us   1.51x    164 GB/s
+    down     2560 x 6912   40.6 us   26.9 us   1.51x    164 GB/s
+  sgn4 is mlx-lm's kernel source with one change: the term x (field - 1), which mlx-lm computes as an integer
+  subtraction, a conversion to FP32 and a multiply-add, becomes select(0, select(-x, x, field == 2),
+  field != 1).  The terms and their order are the same, so the output is mlx-lm's bit for bit (and both are the
+  correctly rounded BF16 value of the exact product in all 21 matrices of layers 0, 14, 29).  Beyond its 7.4 us
+  a call reads the packed weights at about 230 GB/s ((26.9 - 7.4) us for 4.42 MB), near the 242 GB/s of the
+  head's matrix-vector product: the kernel is at the memory rate, and what is left is the cost of a call.
+  What did not help: lookup tables per group of 2 or 4 columns (0.26-0.76x: an output is K/4 table reads from
+  0.7-1.8 MB, slower on this GPU than K select-adds); mlx-lm's multiply on the same layout from the generator
+  (mad4, 1.00x: a control); one column per thread and step (sgn1, 1.05-1.29x: less than sgn4); the sum as two masked
+  sums minus the sum of x (sel4: sgn4's time, but 3 outputs of 21 matrices one unit of the last place off).
+  The step (129 steps, 5 rounds, least; logits of the timed steps against mlx-lm's):
+    arm        ms/token   gain     logits
+    mlx-lm      10.11              
+    sgn4         8.45     1.197x   equal
+    sgn4+f       8.45     1.197x   equal   (q, k, v in one call; gate, up in one)
+    sgn4+ff      8.26     1.223x   equal   (also relu2(gate) * up inside the gate, up call)
+  Fusing calls gains little: three calls in one graph already overlap (q, k, v: 23.9 us as three calls, 23.7 as
+  one).  Of the 8.26 ms, the head is 2.7, the rest 1.9, the ternary matrices about 3.6 (0.52 GB at 230 GB/s is
+  2.3 ms).  Python time per call counts in full: a wrapper that rebuilt the kernel's source text in every call
+  (3 us) cost 0.6 ms a token until it was removed.
+  The same change in mlx-lm's own kernel, which serves any number of rows (command patch: a forward of T
+  tokens, logits of all positions, bits against the original):
+    tokens     1       4       64      512     2048
+    gain     1.21x   1.44x   1.69x   1.70x   1.69x     logits equal at every T
+  That is a four-line change to mlx_lm/models/bitlinear_layers.py with no change of output.  At 512 tokens and
+  more the unpack-then-GEMM path of 2026-12-08 (arm hybrid12, 5.9-6.2x) is still 3.5x faster than the changed
+  kernel.  Nothing is filed upstream; filing is Greg's call.
+  ENERGY, MEASURED (command power: three published minutes of generation steps per arm, context 512-576):
+    arm        tokens/s   system W   system mJ/token   component W   component mJ/token
+    mlx-lm      100.0      38.1         381 (375-390)     25.0            250
+    sgn4+ff     122.1      43.1         353 (344-358)     28.3            231
+  The faster kernel draws 5 W more: the measured energy per token is 1.08x less, the time 1.22x less.
+  CAUTION ON THE COMPONENT ESTIMATES (results/mlx_ternrow_estimate_gap_2026-12-08.txt): an earlier form of the
+  same kernel (float4 sums, a 4-byte load through a cast pointer; 9.03 ms per token) read 5.2 W of GPU power
+  against mlx-lm's 13.8 W and so 1.46-1.60x less component energy per token, while the measured system power
+  was 38.0 against 38.8 W and the measured gain 1.13x.  The estimate moved by 8.6 W where the measured power moved by 0.8 W, and the
+  line of the meter check (system = 3.17 W + 1.677 x components) gives 45.1 W for mlx-lm's arm, where 38.1 W
+  is measured.  So component joules can rank two kernels wrongly; an energy gain is a claim only when the
+  measured system power over minutes shows it.  The energy gains above in this entry (the prefill arms, 4-bit
+  weights, speculative decoding) were component estimates; the next bullet has their check.
+- MEASURED SYSTEM ENERGY OF THE EARLIER ARMS (Greg: re-measure; lowp/run_power.sh, command power of
+  mlx_prefill.py and mlx_specdec.py, minutes() in energy/ioenergy.py; results/mlx_power_*_2026-12-08.txt).
+  Every arm runs back to back for three published minutes of the measured DC input power; the watts of the
+  three minutes of an arm differ by at most 2.4 W (the 4-bit no-draft arm) and by under 1.6 W in every other
+  arm.  System mJ per token = measured watts x seconds per token; gains are against the first arm of each
+  group; "estimate" is the gain the component joules gave earlier today.
+  Prefill, Qwen3-8B BF16 (arms as in ENERGY OF THE EXISTING PREFILL ARMS):
+    tokens  arm            ms/token   system W   system mJ/token   time gain   energy gain   estimate
+    2048    C               2.013      64.3         129.4
+    2048    D48+peel        1.823      61.4         112.0           1.104x       1.155x       1.121x
+    2048    C+cpu           1.622      70.6         114.5           1.241x       1.130x       1.188x
+    2048    D48+peel+cpu    1.986      59.1         117.4           1.014x       1.102x       1.234x
+    8192    C               2.203      65.9         145.1
+    8192    D48+peel        1.889      62.9         118.8           1.166x       1.221x       1.203x
+    8192    C+cpu           1.775      69.9         124.1           1.241x       1.169x       1.165x
+    8192    D48+peel+cpu    1.742      69.0         120.2           1.265x       1.207x       1.310x
+  Confirmed: the rank-48 level saves more energy than time (it draws 3 W less than the unmodified model), and
+  the CPU and GPU row split saves less energy than time (it draws 4.0-6.3 W more).  Not confirmed: "both
+  together are the least energy".  Measured, the level alone on the GPU is the least energy at both lengths
+  (112.0 and 118.8 mJ per token); the three changed arms are within 5% of each other (one run of each).
+  Decode, context 2048, 8 prompts, 200 tokens, draft Qwen3-0.6B 4-bit (the 4-bit target was run twice, the
+  second time in the order no draft, k = 4, k = 1, adaptive; both runs are given):
+    target   arm                 ms/token       system W      system mJ/token   time gain     energy gain   estimate
+    BF16     no draft            64.25          42.2          2714
+    BF16     k = 4               25.62          62.2          1594              2.51x         1.70x         2.03x
+    BF16     adaptive, T = 0.5   25.51          54.8          1398              2.52x         1.94x         2.20x
+    4-bit    no draft            20.60, 20.66   56.9, 57.9    1173, 1196
+    4-bit    k = 1               15.23, 15.49   70.3, 69.1    1071, 1069        1.35, 1.33x   1.10, 1.12x   1.27x
+    4-bit    k = 4               14.61, 14.64   61.2, 62.3     894,  913        1.41, 1.41x   1.31, 1.31x   1.31x
+    4-bit    adaptive, T = 0.7   12.15, 12.31   60.3, 62.4     733,  768        1.70, 1.68x   1.60, 1.56x   1.71x
+  4-bit weights against BF16, no draft: 3.1x in time, 2.3x in measured energy (estimate 2.8x at this context).
+  BF16 one row at a time to 4-bit with the adaptive draft: 5.2-5.3x in time, 3.5-3.7x in measured energy
+  (estimate 4.8x).  Every gain is there in the measured power.  The gains that move work from reading weights
+  to products of several rows are smaller than estimated, because one-row BF16 decode draws only 42 W at the
+  system where the many-row arms draw 55-62 W; the adaptive stop still saves 12-18% of the energy of fixed
+  k = 4.  The k = 1 arm draws 7-9 W more than k = 4 at equal component watts (37.2 and 36.9; 36.8 and 37.3),
+  in both orders; the cause was not looked for.
+  WHY THE ESTIMATES MISS: the measured power is 1.40 times the component estimates on one-row BF16 decode,
+  1.52 on BitNet decode, 1.53-1.57 on BF16 speculative decoding, 1.65-1.89 on 4-bit decode, 1.73-1.80 on GPU
+  prefill and 1.90-2.00 on the prefill arms with a CPU part; the line of the meter check (3.17 W + 1.677 x components) is off by -11.7 to +6.9 W.  A least-
+  squares fit (energy/fit_power.py, energy/results/fit_power_2026-12-08.txt) over the 19 arm readings above,
+  the 6 minutes of the BitNet arms and the idle minute gives system = 3.1 x CPU + 2.0 x GPU + 1.2 x (DRAM +
+  AMCC + DCS) - 1.7 W, residuals -3.7 to +8.1 W (the largest is the k = 1 arm).  This is a description of one
+  evening's loads, not a calibration: a component watt of memory traffic shows as about one watt at the
+  system, a GPU watt as two, a CPU watt as three.  So component joules overstate the gain of any method
+  that trades memory traffic for GPU or CPU work, and understate the gain of the reverse.
+- Open: the head of BitNet's step (0.66 GB of BF16 read per token: a
+  smaller head, or logits of fewer tokens); the calls of the step that are not products (1.9 ms); the change
+  to mlx-lm's kernel upstream (Greg's call); a profile of a model whose every step has many rows (a diffusion
+  or Next-Concept model); the accuracy cost of 4-bit weights beside its energy gain; the composed-pass search.

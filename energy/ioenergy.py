@@ -5,9 +5,12 @@ measured system power telemetry of an Apple silicon Mac, read without root.
     e0 = m.read(); work(); e1 = m.read()      # joules of MAIN's channels, as a numpy vector
     print(dict(zip(m.MAIN, e1 - e0)))
 
+    sw, per, cw, calls = minutes(m, work, 3)  # measured watts of work() repeated for three published minutes
+
 Build the library first: `make -C energy`."""
 import ctypes
 import os
+import time
 
 import numpy as np
 
@@ -43,3 +46,27 @@ class Meter:
         if self.lib.ioenergy_system(self.sysbuf) < 0:
             raise RuntimeError("ioenergy_system failed")
         return tuple(self.sysbuf)
+
+
+def minutes(meter, work, n):
+    """The measured power of a repeated piece of work.  Calls work() back to back until n publications of the
+    system telemetry follow the first one seen (a publication carries about 60 one-second samples).  Returns
+    (system watts: the mean of the samples between the first and the last publication; the watts of each
+    publication; component watts as a vector, between the two detections; the seconds of every call after the
+    first detection).  The component estimates can misjudge a program (README.md): the system watts decide."""
+    last, first, per, calls = meter.system(), None, [], []
+    while len(per) < n:
+        t = time.perf_counter()
+        work()
+        now = time.perf_counter()
+        if first is not None:
+            calls.append(now - t)
+        cur = meter.system()
+        if cur[1] != last[1]:
+            comp = meter.read()
+            if first is None:
+                first = (cur, now, comp)
+            else:
+                per.append((cur[0] - last[0]) / (cur[1] - last[1]))
+            last = cur
+    return (cur[0] - first[0][0]) / (cur[1] - first[0][1]), per, (comp - first[2]) / (now - first[1]), calls

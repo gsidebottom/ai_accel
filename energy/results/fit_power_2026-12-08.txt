@@ -1,0 +1,27 @@
+idle (meter check)       system   4.57 W  components   0.99 W  ratio  4.62  system - line  -0.26 W
+base 0                   system  56.94 W  components  34.45 W  ratio  1.65  system - line  -4.00 W
+gpu 1                    system  70.33 W  components  37.18 W  ratio  1.89  system - line  +4.81 W
+gpu 4                    system  61.18 W  components  36.91 W  ratio  1.66  system - line  -3.89 W
+tau0.7 0.7               system  60.31 W  components  33.65 W  ratio  1.79  system - line  +0.71 W
+base 0                   system  57.89 W  components  34.94 W  ratio  1.66  system - line  -3.87 W
+gpu 4                    system  62.34 W  components  37.31 W  ratio  1.67  system - line  -3.40 W
+gpu 1                    system  69.06 W  components  36.76 W  ratio  1.88  system - line  +4.24 W
+tau0.7 0.7               system  62.38 W  components  34.38 W  ratio  1.81  system - line  +1.55 W
+base 0                   system  42.23 W  components  30.24 W  ratio  1.40  system - line -11.65 W
+gpu 4                    system  62.24 W  components  39.72 W  ratio  1.57  system - line  -7.54 W
+tau0.5 0.5               system  54.81 W  components  35.83 W  ratio  1.53  system - line  -8.45 W
+2048 C                   system  64.28 W  components  35.72 W  ratio  1.80  system - line  +1.21 W
+2048 D48+peel            system  61.44 W  components  35.45 W  ratio  1.73  system - line  -1.18 W
+2048 C+cpu               system  70.58 W  components  36.50 W  ratio  1.93  system - line  +6.20 W
+2048 D48+peel+cpu        system  59.12 W  components  29.53 W  ratio  2.00  system - line  +6.43 W
+8192 C                   system  65.88 W  components  36.57 W  ratio  1.80  system - line  +1.38 W
+8192 D48+peel            system  62.91 W  components  35.44 W  ratio  1.78  system - line  +0.31 W
+8192 C+cpu               system  69.90 W  components  36.83 W  ratio  1.90  system - line  +4.97 W
+8192 D48+peel+cpu        system  68.99 W  components  35.14 W  ratio  1.96  system - line  +6.89 W
+mlx-lm minute 1          system  38.80 W  components  25.46 W  ratio  1.52  system - line  -7.07 W
+mlx-lm minute 2          system  37.88 W  components  24.69 W  ratio  1.53  system - line  -6.70 W
+mlx-lm minute 3          system  37.64 W  components  24.72 W  ratio  1.52  system - line  -6.99 W
+sgn4+ff minute 1         system  43.35 W  components  28.60 W  ratio  1.52  system - line  -7.78 W
+sgn4+ff minute 2         system  43.65 W  components  28.62 W  ratio  1.53  system - line  -7.52 W
+sgn4+ff minute 3         system  42.16 W  components  27.53 W  ratio  1.53  system - line  -7.18 W
+fit over 26 readings: system = -1.67 W + 3.11 CPU + 2.00 GPU + 1.19 memory; residuals -3.7 to +8.1 W

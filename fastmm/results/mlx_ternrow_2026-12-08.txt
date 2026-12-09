@@ -1,0 +1,234 @@
+# one-row ternary kernels fda821c Tue Dec  8 19:18:46 EST 2026
+# mlx_ternrow check mlx 0.32.5 Tue Dec  8 19:18:46 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# check layer matrix NxK kernel not_correctly_rounded largest_ulp_difference (of N outputs, against the exact product in float64)
+check 0 q_proj 2560x2560 mlx-lm 0 0
+check 0 q_proj 2560x2560 tab4 0 0
+check 0 q_proj 2560x2560 tab2 1 1
+check 0 q_proj 2560x2560 mad4 0 0
+check 0 q_proj 2560x2560 sel4 0 0
+check 0 q_proj 2560x2560 sgn1 0 0
+check 0 q_proj 2560x2560 sgn4 0 0
+check 0 k_proj 640x2560 mlx-lm 0 0
+check 0 k_proj 640x2560 tab4 0 0
+check 0 k_proj 640x2560 tab2 1 1
+check 0 k_proj 640x2560 mad4 0 0
+check 0 k_proj 640x2560 sel4 1 1
+check 0 k_proj 640x2560 sgn1 0 0
+check 0 k_proj 640x2560 sgn4 0 0
+check 0 v_proj 640x2560 mlx-lm 0 0
+check 0 v_proj 640x2560 tab4 0 0
+check 0 v_proj 640x2560 tab2 0 0
+check 0 v_proj 640x2560 mad4 0 0
+check 0 v_proj 640x2560 sel4 0 0
+check 0 v_proj 640x2560 sgn1 0 0
+check 0 v_proj 640x2560 sgn4 0 0
+check 0 o_proj 2560x2560 mlx-lm 0 0
+check 0 o_proj 2560x2560 tab4 0 0
+check 0 o_proj 2560x2560 tab2 0 0
+check 0 o_proj 2560x2560 mad4 0 0
+check 0 o_proj 2560x2560 sel4 0 0
+check 0 o_proj 2560x2560 sgn1 0 0
+check 0 o_proj 2560x2560 sgn4 0 0
+check 0 gate_proj 6912x2560 mlx-lm 0 0
+check 0 gate_proj 6912x2560 tab4 0 0
+check 0 gate_proj 6912x2560 tab2 0 0
+check 0 gate_proj 6912x2560 mad4 0 0
+check 0 gate_proj 6912x2560 sel4 0 0
+check 0 gate_proj 6912x2560 sgn1 0 0
+check 0 gate_proj 6912x2560 sgn4 0 0
+check 0 up_proj 6912x2560 mlx-lm 0 0
+check 0 up_proj 6912x2560 tab4 0 0
+check 0 up_proj 6912x2560 tab2 1 1
+check 0 up_proj 6912x2560 mad4 0 0
+check 0 up_proj 6912x2560 sel4 0 0
+check 0 up_proj 6912x2560 sgn1 0 0
+check 0 up_proj 6912x2560 sgn4 0 0
+check 0 down_proj 2560x6912 mlx-lm 0 0
+check 0 down_proj 2560x6912 tab4 0 0
+check 0 down_proj 2560x6912 tab2 0 0
+check 0 down_proj 2560x6912 mad4 0 0
+check 0 down_proj 2560x6912 sel4 0 0
+check 0 down_proj 2560x6912 sgn1 0 0
+check 0 down_proj 2560x6912 sgn4 0 0
+check 14 q_proj 2560x2560 mlx-lm 0 0
+check 14 q_proj 2560x2560 tab4 0 0
+check 14 q_proj 2560x2560 tab2 0 0
+check 14 q_proj 2560x2560 mad4 0 0
+check 14 q_proj 2560x2560 sel4 0 0
+check 14 q_proj 2560x2560 sgn1 0 0
+check 14 q_proj 2560x2560 sgn4 0 0
+check 14 k_proj 640x2560 mlx-lm 0 0
+check 14 k_proj 640x2560 tab4 0 0
+check 14 k_proj 640x2560 tab2 0 0
+check 14 k_proj 640x2560 mad4 0 0
+check 14 k_proj 640x2560 sel4 0 0
+check 14 k_proj 640x2560 sgn1 0 0
+check 14 k_proj 640x2560 sgn4 0 0
+check 14 v_proj 640x2560 mlx-lm 0 0
+check 14 v_proj 640x2560 tab4 0 0
+check 14 v_proj 640x2560 tab2 0 0
+check 14 v_proj 640x2560 mad4 0 0
+check 14 v_proj 640x2560 sel4 0 0
+check 14 v_proj 640x2560 sgn1 0 0
+check 14 v_proj 640x2560 sgn4 0 0
+check 14 o_proj 2560x2560 mlx-lm 0 0
+check 14 o_proj 2560x2560 tab4 0 0
+check 14 o_proj 2560x2560 tab2 0 0
+check 14 o_proj 2560x2560 mad4 0 0
+check 14 o_proj 2560x2560 sel4 0 0
+check 14 o_proj 2560x2560 sgn1 0 0
+check 14 o_proj 2560x2560 sgn4 0 0
+check 14 gate_proj 6912x2560 mlx-lm 0 0
+check 14 gate_proj 6912x2560 tab4 0 0
+check 14 gate_proj 6912x2560 tab2 0 0
+check 14 gate_proj 6912x2560 mad4 0 0
+check 14 gate_proj 6912x2560 sel4 1 1
+check 14 gate_proj 6912x2560 sgn1 0 0
+check 14 gate_proj 6912x2560 sgn4 0 0
+check 14 up_proj 6912x2560 mlx-lm 0 0
+check 14 up_proj 6912x2560 tab4 0 0
+check 14 up_proj 6912x2560 tab2 0 0
+check 14 up_proj 6912x2560 mad4 0 0
+check 14 up_proj 6912x2560 sel4 0 0
+check 14 up_proj 6912x2560 sgn1 1 2
+check 14 up_proj 6912x2560 sgn4 0 0
+check 14 down_proj 2560x6912 mlx-lm 0 0
+check 14 down_proj 2560x6912 tab4 0 0
+check 14 down_proj 2560x6912 tab2 0 0
+check 14 down_proj 2560x6912 mad4 0 0
+check 14 down_proj 2560x6912 sel4 0 0
+check 14 down_proj 2560x6912 sgn1 0 0
+check 14 down_proj 2560x6912 sgn4 0 0
+check 29 q_proj 2560x2560 mlx-lm 0 0
+check 29 q_proj 2560x2560 tab4 0 0
+check 29 q_proj 2560x2560 tab2 0 0
+check 29 q_proj 2560x2560 mad4 0 0
+check 29 q_proj 2560x2560 sel4 0 0
+check 29 q_proj 2560x2560 sgn1 0 0
+check 29 q_proj 2560x2560 sgn4 0 0
+check 29 k_proj 640x2560 mlx-lm 0 0
+check 29 k_proj 640x2560 tab4 0 0
+check 29 k_proj 640x2560 tab2 0 0
+check 29 k_proj 640x2560 mad4 0 0
+check 29 k_proj 640x2560 sel4 0 0
+check 29 k_proj 640x2560 sgn1 0 0
+check 29 k_proj 640x2560 sgn4 0 0
+check 29 v_proj 640x2560 mlx-lm 0 0
+check 29 v_proj 640x2560 tab4 0 0
+check 29 v_proj 640x2560 tab2 0 0
+check 29 v_proj 640x2560 mad4 0 0
+check 29 v_proj 640x2560 sel4 0 0
+check 29 v_proj 640x2560 sgn1 0 0
+check 29 v_proj 640x2560 sgn4 0 0
+check 29 o_proj 2560x2560 mlx-lm 0 0
+check 29 o_proj 2560x2560 tab4 0 0
+check 29 o_proj 2560x2560 tab2 0 0
+check 29 o_proj 2560x2560 mad4 0 0
+check 29 o_proj 2560x2560 sel4 0 0
+check 29 o_proj 2560x2560 sgn1 0 0
+check 29 o_proj 2560x2560 sgn4 0 0
+check 29 gate_proj 6912x2560 mlx-lm 0 0
+check 29 gate_proj 6912x2560 tab4 0 0
+check 29 gate_proj 6912x2560 tab2 0 0
+check 29 gate_proj 6912x2560 mad4 0 0
+check 29 gate_proj 6912x2560 sel4 1 1
+check 29 gate_proj 6912x2560 sgn1 0 0
+check 29 gate_proj 6912x2560 sgn4 0 0
+check 29 up_proj 6912x2560 mlx-lm 0 0
+check 29 up_proj 6912x2560 tab4 0 0
+check 29 up_proj 6912x2560 tab2 0 0
+check 29 up_proj 6912x2560 mad4 0 0
+check 29 up_proj 6912x2560 sel4 0 0
+check 29 up_proj 6912x2560 sgn1 0 0
+check 29 up_proj 6912x2560 sgn4 0 0
+check 29 down_proj 2560x6912 mlx-lm 0 0
+check 29 down_proj 2560x6912 tab4 0 0
+check 29 down_proj 2560x6912 tab2 0 0
+check 29 down_proj 2560x6912 mad4 0 0
+check 29 down_proj 2560x6912 sel4 0 0
+check 29 down_proj 2560x6912 sgn1 0 0
+check 29 down_proj 2560x6912 sgn4 0 0
+# MLX_TERNROW_DONE
+# mlx_ternrow bench mlx 0.32.5 Tue Dec  8 19:18:47 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# bench unit kernel us_per_call weights_per_s packed_GB_per_s uJ_per_call GPU_uJ_per_call watts
+bench q_proj | mlx-lm | 21.0 311e9 77.9 497 272 23.6
+bench q_proj | tab4 | 46.1 142e9 35.5 950 598 20.6
+bench q_proj | tab2 | 28.2 232e9 58.0 701 453 24.8
+bench q_proj | mad4 | 20.8 315e9 78.8 476 273 22.9
+bench q_proj | sel4 | 15.7 417e9 104.3 415 232 26.4
+bench q_proj | sgn1 | 17.5 374e9 93.6 493 291 28.1
+bench q_proj | sgn4 | 15.5 424e9 106.0 408 231 26.4
+bench k_proj | mlx-lm | 11.3 145e9 36.3 156 88 13.9
+bench k_proj | tab4 | 20.1 81e9 20.4 387 196 19.2
+bench k_proj | tab2 | 16.2 101e9 25.3 238 133 14.7
+bench k_proj | mad4 | 11.5 143e9 35.7 144 75 12.5
+bench k_proj | sel4 | 10.4 157e9 39.3 133 68 12.7
+bench k_proj | sgn1 | 10.8 151e9 37.8 157 93 14.5
+bench k_proj | sgn4 | 10.3 159e9 39.8 131 67 12.7
+bench gate_proj | mlx-lm | 40.6 436e9 109.1 1182 744 29.1
+bench gate_proj | tab4 | 109.5 162e9 40.4 2453 1652 22.4
+bench gate_proj | tab2 | 53.2 333e9 83.2 1656 1101 31.2
+bench gate_proj | mad4 | 40.5 437e9 109.3 1165 723 28.8
+bench gate_proj | sel4 | 27.1 653e9 163.2 1050 651 38.7
+bench gate_proj | sgn1 | 31.5 562e9 140.5 1285 823 40.8
+bench gate_proj | sgn4 | 26.9 657e9 164.3 988 606 36.7
+bench down_proj | mlx-lm | 40.6 436e9 109.1 1152 709 28.4
+bench down_proj | tab4 | 156.3 113e9 28.3 3208 2138 20.5
+bench down_proj | tab2 | 58.8 301e9 75.2 1734 1156 29.5
+bench down_proj | mad4 | 40.8 434e9 108.5 1144 704 28.1
+bench down_proj | sel4 | 27.4 645e9 161.2 980 602 35.7
+bench down_proj | sgn1 | 32.3 548e9 136.9 1215 770 37.6
+bench down_proj | sgn4 | 26.9 657e9 164.2 1017 634 37.8
+bench q,k,v | sgn4 x3 | 23.9 412e9 102.9 654 372 27.4
+bench q,k,v | sgn4 fused | 23.7 415e9 103.8 717 438 30.3
+bench gate,up | sgn4 x2 | 49.0 722e9 180.6 2014 1272 41.1
+bench gate,up | sgn4 fused | 44.1 802e9 200.6 1777 1076 40.3
+bench relu2(gate)*up | sgn4 x2, 2 MLX ops | 50.6 699e9 174.7 2004 1250 39.6
+bench relu2(gate)*up | sgn4 fused | 43.6 813e9 203.1 1776 1079 40.8
+bench one packed row of gate_proj | sgn4 | 7.4 1e9 0.3 65 18 8.7
+# MLX_TERNROW_DONE
+# mlx_ternrow split mlx 0.32.5 Tue Dec  8 19:20:25 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# split context ternary_layers head ms_per_token_least ms_per_token_largest
+split 512 mlx-lm yes 10.07 10.09
+split 512 mlx-lm no 7.36 7.39
+split 512 copy yes 4.68 4.70
+split 512 copy no 1.94 1.96
+# of 10.07 ms: ternary layers 5.39 (without the head 5.42), head 2.71 (without the ternary layers 2.74), the rest 1.94
+# MLX_TERNROW_DONE
+# mlx_ternrow decode mlx 0.32.5 Tue Dec  8 19:20:49 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# decode context arm ms_per_token_least ms_per_token_largest tokens_per_s over_first_arm max|dlogit| top1_agreement bits (logits of the timed steps against the first arm)
+# decodeJ context arm mJ_per_token watts CPU_mJ GPU_mJ DRAM_mJ AMCC_mJ DCS_mJ
+decode 512 mlx-lm 10.11 10.14 98.9 1.000 0.0000 1.0000 equal
+decodeJ 512 mlx-lm 274.6 27.16 13.9 146.7 47.6 33.2 33.1
+decode 512 sgn4 8.45 8.49 118.4 1.197 0.0000 1.0000 equal
+decodeJ 512 sgn4 252.3 29.86 13.9 132.4 45.1 31.4 29.5
+decode 512 sgn4+f 8.45 8.48 118.4 1.197 0.0000 1.0000 equal
+decodeJ 512 sgn4+f 251.9 29.83 16.8 129.3 45.2 31.3 29.4
+decode 512 sgn4+ff 8.26 8.28 121.0 1.223 0.0000 1.0000 equal
+decodeJ 512 sgn4+ff 244.8 29.62 11.4 128.6 44.8 31.0 29.1
+# MLX_TERNROW_DONE
+# mlx_ternrow power --arms mlx-lm,sgn4+ff --minutes 3 mlx 0.32.5 Tue Dec  8 19:21:21 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# power arm minute seconds tokens_per_s system_W components_W system_mJ_per_token components_mJ_per_token CPU_W GPU_W DRAM_W AMCC_W DCS_W   (the first publication of an arm starts its first minute)
+power mlx-lm 1 60.4 99.6 38.80 25.46 389.7 255.8 1.31 13.52 4.36 3.15 3.12
+power mlx-lm 2 59.5 100.1 37.88 24.69 378.5 246.7 1.43 12.86 4.29 3.06 3.05
+power mlx-lm 3 60.0 100.3 37.64 24.73 375.2 246.5 1.50 12.79 4.30 3.07 3.06
+power sgn4+ff 1 59.9 121.9 43.35 28.59 355.6 234.6 1.41 14.96 5.19 3.65 3.39
+power sgn4+ff 2 59.9 121.8 43.65 28.62 358.4 235.0 1.41 14.96 5.22 3.64 3.39
+power sgn4+ff 3 60.1 122.5 42.16 27.54 344.1 224.7 1.38 14.20 5.03 3.60 3.32
+# MLX_TERNROW_DONE
+# mlx_ternrow patch --rounds 3 mlx 0.32.5 Tue Dec  8 19:30:54 2026
+# model ~/models/bitnet-b1.58-2B-4T layers 30
+# replaced in mlx-lm's kernel: sum[0] += v[j] * ((w & 3) - 1); sum[1] += v[j] * (((w >> 2) & 3) - 1); sum[2] += v[j] * (((w >> 4) & 3) - 1); sum[3] += v[j] * (((w >> 6) & 3) - 1);
+# patch tokens mlx-lm_ms select_ms gain logits
+patch 1 9.53 7.85 1.213 equal
+patch 4 21.46 14.86 1.444 equal
+patch 64 260.49 154.44 1.687 equal
+patch 512 2065.52 1216.90 1.697 equal
+patch 2048 8330.21 4945.15 1.685 equal
+# MLX_TERNROW_DONE
+# RUN_MLX_TERNROW_DONE
